@@ -1,0 +1,16 @@
+app/
+scripts/
+__pycache__/
+*.py
+*.bat
+*.lnk
+*.ico
+!favicon.ico
+!static/favicon.ico
+requirements.txt
+README.md
+.git/
+.gitignore
+.wrangler/
+wrangler.toml
+EDA TODOS JUNTOS APRENDEMOS Y CELEBRAMOS.docx

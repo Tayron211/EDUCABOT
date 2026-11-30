@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+.educa_config.json
+.wrangler/
+node_modules/
+~*.docx
