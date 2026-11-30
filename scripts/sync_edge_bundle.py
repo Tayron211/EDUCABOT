@@ -663,6 +663,15 @@ export function generateSituacionEdge({{
 }}
 """
     (functions_dir / "_educaEngine.js").write_text(engine_js, encoding="utf-8")
+    # Versión clásica (sin export) para ejecutar el motor en el navegador
+    names = [
+        "COMPETENCIAS_INICIAL", "COMPETENCIAS_SUMMARY", "DEFAULT_TEMPLATE_PARSED", "COMP_TEMPLATES",
+        "normText", "getCompetenciaById", "inferCompetencia", "contextualMomentsForTitle",
+        "contextualTallerForTitle", "generateSessionEdge", "generateSituacionEdge",
+    ]
+    classic = engine_js.replace("export const ", "const ").replace("export function ", "function ")
+    classic = "(function(){\n" + classic + "\nwindow.EDUCA_ENGINE={" + ",".join(names) + "};\n})();\n"
+    (ROOT / "static" / "educa_engine.js").write_text(classic, encoding="utf-8")
     shutil.copyfile(ROOT / "static" / "index.html", ROOT / "index.html")
     shutil.copyfile(ROOT / "static" / "favicon.ico", ROOT / "favicon.ico")
     shutil.copyfile(tpl_path, ROOT / "static" / "template.docx")
