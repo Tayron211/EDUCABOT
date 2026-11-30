@@ -17,11 +17,19 @@ git commit -m "chore: actualizacion de plataforma EDUCA IA" 2>nul
 git push -u origin main
 
 echo [3/3] Publicando en Cloudflare Pages (https://educa.pages.dev)...
+set "WRANGLER_CMD=npx --yes wrangler"
 if exist "C:\Users\Arianny\Downloads\PROYECTOS\DEV\node_modules\.bin\wrangler.cmd" (
-    call "C:\Users\Arianny\Downloads\PROYECTOS\DEV\node_modules\.bin\wrangler.cmd" pages deploy . --project-name=educa --branch=main --commit-dirty=true
-) else (
-    call npx --yes wrangler pages deploy . --project-name=educa --branch=main --commit-dirty=true
+    set "WRANGLER_CMD=C:\Users\Arianny\Downloads\PROYECTOS\DEV\node_modules\.bin\wrangler.cmd"
 )
+
+call "%WRANGLER_CMD%" whoami >nul 2>nul
+if errorlevel 1 (
+    echo [!] Tu sesion de Cloudflare expiro. Iniciando login en el navegador...
+    call "%WRANGLER_CMD%" login
+)
+
+call "%WRANGLER_CMD%" pages project create educa --production-branch=main >nul 2>nul
+call "%WRANGLER_CMD%" pages deploy . --project-name=educa --branch=main --commit-dirty=true
 
 echo.
 echo ==============================================================
