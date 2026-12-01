@@ -1618,6 +1618,87 @@ summary:focus-visible {
   }
 }
 
+/* =========================================================================
+   TABLA DE RESUMEN — COLOR POR COLUMNA (pasteles muy suaves)
+   Cada una de las 5 columnas tiene su propio tono para diferenciarlas
+   de un vistazo sin restar legibilidad al texto.
+   ========================================================================= */
+
+/* --- 1. Fecha --- */
+.sessions-table thead th:nth-child(1) {
+  background: linear-gradient(180deg, #fef7d6 0%, #fdf0b8 100%);
+  color: #854d0e;
+  border-block-end-color: #fde68a;
+}
+
+.sessions-table tbody th:nth-child(1) {
+  background: #fffcef;
+}
+
+.sessions-table tbody tr:hover th:nth-child(1) {
+  background: #fefae0;
+}
+
+/* --- 2. Nombre de la Sesión --- */
+.sessions-table thead th:nth-child(2) {
+  background: linear-gradient(180deg, #e3f5fe 0%, #cfeeff 100%);
+  color: #075985;
+  border-block-end-color: #7dd3fc;
+}
+
+.sessions-table tbody td:nth-child(2) {
+  background: #f4fbff;
+}
+
+.sessions-table tbody tr:hover td:nth-child(2) {
+  background: #e8f7ff;
+}
+
+/* --- 3. Área y Competencia --- */
+.sessions-table thead th:nth-child(3) {
+  background: linear-gradient(180deg, #ddfbee 0%, #c9f7e3 100%);
+  color: #065f46;
+  border-block-end-color: #6ee7b7;
+}
+
+.sessions-table tbody td:nth-child(3) {
+  background: #f2fdf7;
+}
+
+.sessions-table tbody tr:hover td:nth-child(3) {
+  background: #e6faf1;
+}
+
+/* --- 4. Propósito de Aprendizaje --- */
+.sessions-table thead th:nth-child(4) {
+  background: linear-gradient(180deg, #ede9fe 0%, #ddd6fe 100%);
+  color: #5b21b6;
+  border-block-end-color: #c4b5fd;
+}
+
+.sessions-table tbody td:nth-child(4) {
+  background: #f9f7ff;
+}
+
+.sessions-table tbody tr:hover td:nth-child(4) {
+  background: #f1edff;
+}
+
+/* --- 5. Acciones --- */
+.sessions-table thead th:nth-child(5) {
+  background: linear-gradient(180deg, #fde8f3 0%, #fbcfe8 100%);
+  color: #9d174d;
+  border-block-end-color: #f9a8d4;
+}
+
+.sessions-table tbody td:nth-child(5) {
+  background: #fff6fa;
+}
+
+.sessions-table tbody tr:hover td:nth-child(5) {
+  background: #ffedf5;
+}
+
 .table-date-pill {
   display: inline-block;
   padding: 0.25rem 0.6rem;
