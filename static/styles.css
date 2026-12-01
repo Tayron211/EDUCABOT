@@ -184,9 +184,9 @@ h3,
   position: sticky;
   inset-block-start: 10px;
   z-index: 25;
-  max-inline-size: 1320px;
+  max-inline-size: none;
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: clamp(0.75rem, 2.2vw, 2.75rem);
   pointer-events: none;
 }
 
@@ -355,9 +355,9 @@ h3,
 
 /* Main Container */
 .container {
-  max-inline-size: 1360px;
+  max-inline-size: none;
   margin-inline: auto;
-  padding: 0.75rem 1.35rem 1.35rem;
+  padding: 0.75rem clamp(0.75rem, 2.2vw, 2.75rem) 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
@@ -651,6 +651,29 @@ h3,
   .field-lg,
   .field-half {
     grid-column: span 12;
+  }
+}
+
+/* =========================================================================
+   PANTALLAS ANCHAS / ALTA RESOLUCIÓN
+   El contenedor ya no está limitado a 1360px, así que aquí se reorganizan
+   las columnas para que los campos no queden absurdamente largos y la UI
+   aproveche todo el ancho disponible.
+   ========================================================================= */
+@media (min-width: 1500px) {
+
+  /* Paso 1: los 4 campos medios caben en una sola fila (4 x span 3 = 12) */
+  .form-grid .field-md {
+    grid-column: span 3;
+  }
+
+  /* Modal de edición: más ancho + sus 4 campos superiores en una fila */
+  dialog:modal {
+    max-inline-size: min(1440px, 94vw);
+  }
+
+  .modal-grid .field-md {
+    grid-column: span 3;
   }
 }
 
