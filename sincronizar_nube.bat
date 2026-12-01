@@ -1,5 +1,5 @@
 @echo off
-title Sincronizar EDUCA - GitHub (EDUCABOT) + Cloudflare Pages (educa.pages.dev)
+title Sincronizar EDUCA - GitHub (EDUCABOT) + Cloudflare Pages (educabot.pages.dev)
 cd /d "%~dp0"
 set "PYTHON_EXE=C:\Python314\python.exe"
 if not exist "%PYTHON_EXE%" set "PYTHON_EXE=python"
@@ -16,7 +16,7 @@ git add -A
 git commit -m "chore: actualizacion de plataforma EDUCA IA" 2>nul
 git push -u origin main
 
-echo [3/3] Publicando en Cloudflare Pages (https://educa.pages.dev)...
+echo [3/3] Publicando en Cloudflare Pages (https://educabot.pages.dev)...
 set "WRANGLER_CMD=npx --yes wrangler"
 if exist "C:\Users\Arianny\Downloads\PROYECTOS\DEV\node_modules\.bin\wrangler.cmd" (
     set "WRANGLER_CMD=C:\Users\Arianny\Downloads\PROYECTOS\DEV\node_modules\.bin\wrangler.cmd"
@@ -28,13 +28,13 @@ if errorlevel 1 (
     call "%WRANGLER_CMD%" login
 )
 
-call "%WRANGLER_CMD%" pages project create educa --production-branch=main >nul 2>nul
-call "%WRANGLER_CMD%" pages deploy . --project-name=educa --branch=main --commit-dirty=true
+call "%WRANGLER_CMD%" pages project create educabot --production-branch=main >nul 2>nul
+call "%WRANGLER_CMD%" pages deploy . --project-name=educabot --branch=main --commit-dirty=true
 
 echo.
 echo ==============================================================
 echo   SINCRONIZACION COMPLETADA
 echo   GitHub:     https://github.com/Tayron211/EDUCABOT
-echo   Cloudflare: https://educa.pages.dev
+echo   Cloudflare: https://educabot.pages.dev
 echo ==============================================================
 pause

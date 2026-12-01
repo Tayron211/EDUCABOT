@@ -1,0 +1,26 @@
+#!/bin/sh
+# Despliega automaticamente en Cloudflare Pages cada vez que haces `git push`.
+# Proyecto: educabot  ->  https://educabot.pages.dev
+# Rama: main
+#
+# Para saltarte el despliegue en un push puntual:
+#     git push --no-verify
+
+echo "[pre-push] Publicando en Cloudflare Pages (educabot)..."
+
+if [ -f "scripts/desplegar.bat" ]; then
+    cmd.exe //c "scripts\\desplegar.bat"
+    status=$?
+else
+    echo "[pre-push] No se encontro scripts/desplegar.bat."
+    status=1
+fi
+
+if [ $status -eq 0 ]; then
+    echo "[pre-push] Despliegue correcto: https://educabot.pages.dev"
+else
+    echo "[pre-push] AVISO: el despliegue fallo (codigo $status). El push NO se envia hasta que se resuelva."
+    echo "[pre-push] Si quieres subir igualmente sin desplegar: git push --no-verify"
+fi
+
+exit $status
