@@ -669,6 +669,424 @@ def _contextual_taller_for_title(
     }
 
 
+def _build_pregunta_retadora(titulo: str, comp_id: str, variant: int = 0) -> str:
+    """Genera una pregunta retadora o problematización acorde a la competencia y edad (Tabla 0 del documento oficial)."""
+    t = titulo.strip()
+    v = abs(int(variant or 0)) % 4
+    by_comp = {
+        "mat_cantidad": [
+            f"¿Cómo podemos agrupar, comparar y contar los elementos para resolver el reto de «{t}»?",
+            f"¿Dónde habrá más, menos o la misma cantidad en «{t}»? ¿Cómo lo podemos comprobar?",
+            f"¿De qué maneras diferentes podemos ordenar o repartir los materiales en «{t}»?",
+            f"¿Cómo sabremos cuántos elementos necesitamos en «{t}» sin equivocarnos?",
+        ],
+        "mat_forma": [
+            f"¿Qué formas, tamaños o recorridos esconden los objetos de «{t}» y cómo podemos descubrirlos?",
+            f"¿Cómo podemos ubicarnos o construir usando las formas de «{t}»?",
+            f"¿En qué se parecen y diferencian las formas que encontraremos hoy en «{t}»?",
+            f"¿Cómo resolveremos el reto espacial y de formas en «{t}»?",
+        ],
+        "com_lee": [
+            f"¿Qué pistas nos dan las imágenes y palabras para descubrir el mensaje de «{t}»?",
+            f"¿Qué creen que sucederá en «{t}» y cómo podemos comprobar nuestras ideas al leer?",
+            f"¿Quiénes serán los protagonistas y qué nos querrá enseñar «{t}»?",
+            f"¿Cómo podremos entender y contar con nuestras propias palabras lo que dice «{t}»?",
+        ],
+        "com_escribe": [
+            f"¿Qué necesitamos planificar y escribir para que todos comprendan nuestro mensaje en «{t}»?",
+            f"¿Para quién escribiremos hoy en «{t}» y cómo expresaremos nuestras ideas?",
+            f"¿Cómo podemos organizar nuestros trazos, dibujos y palabras para crear «{t}»?",
+            f"¿Qué debería decir nuestro texto de «{t}» para que quede claro y bonito?",
+        ],
+        "com_arte": [
+            f"¿Qué materiales, sonidos o movimientos podemos explorar para crear nuestra propia obra en «{t}»?",
+            f"¿Cómo expresaremos nuestras ideas y emociones de forma creativa en «{t}»?",
+            f"¿Qué pasaría si combinamos diferentes colores, texturas o ritmos en «{t}»?",
+            f"¿Cómo podemos contar algo especial a través de nuestra creación artística en «{t}»?",
+        ],
+        "ps_identidad": [
+            f"¿Cómo nos sentimos frente a lo que vivimos en «{t}» y qué nos hace únicos?",
+            f"¿Qué podemos hacer para cuidarnos y expresar nuestras emociones con respeto en «{t}»?",
+            f"¿Qué cualidades descubrimos en nosotros mismos al participar en «{t}»?",
+            f"¿Cómo demostramos autonomía y valoración personal durante «{t}»?",
+        ],
+        "ps_convive": [
+            f"¿Qué problema o situación debemos resolver juntos en «{t}» para convivir en armonía?",
+            f"¿Qué acuerdos y decisiones nos ayudarán a compartir con respeto en «{t}»?",
+            f"¿Cómo podemos cuidar a nuestros compañeros y a nuestro entorno durante «{t}»?",
+            f"¿Qué pasaría si no escuchamos ni respetamos los turnos en «{t}»?",
+        ],
+        "ps_religion": [
+            f"¿Qué enseñanza de amor y bondad nos invita a practicar hoy «{t}»?",
+            f"¿Cómo podemos cuidar la creación y amar a nuestro prójimo a partir de «{t}»?",
+            f"¿Qué nos dice el relato sobre ser buenas personas y compartir con alegría en «{t}»?",
+            f"¿De qué manera podemos vivir los valores aprendidos hoy en «{t}» con nuestra familia y amigos?",
+        ],
+        "psico_motricidad": [
+            f"¿De qué maneras seguras y creativas podemos mover nuestro cuerpo en «{t}»?",
+            f"¿Cómo mantendremos el equilibrio, la coordinación y el cuidado de los amigos en «{t}»?",
+            f"¿Qué partes de nuestro cuerpo usaremos para superar los retos motrices de «{t}»?",
+            f"¿Cómo nos sentiremos al movernos libremente y luego volver a la calma en «{t}»?",
+        ],
+        "cyt_indaga": [
+            f"¿Qué creen que ocurrirá en «{t}» y cómo podemos comprobarlo como pequeños investigadores?",
+            f"¿Por qué sucede lo que observamos en «{t}» y qué necesitaremos para averiguarlo?",
+            f"¿Cómo podemos registrar los cambios que descubramos durante «{t}»?",
+            f"¿Qué pregunta curiosa nos gustaría responder hoy experimentando en «{t}»?",
+        ],
+    }
+    defaults = [
+        f"¿Qué queremos descubrir y compartir hoy en «{t}»?",
+        f"¿Cómo podemos expresar nuestras ideas sobre «{t}» escuchando con respeto a los demás?",
+        f"¿Qué pasaría si todos participamos con nuestras propuestas en «{t}»?",
+        f"¿De qué manera nos organizaremos para dialogar y aprender juntos en «{t}»?",
+    ]
+    options = by_comp.get(comp_id, defaults)
+    return options[v]
+
+
+def _build_procesos_didacticos_desarrollo(titulo: str, comp_id: str, variant: int = 0) -> str:
+    """
+    Construye el bloque DESARROLLO siguiendo ESTRICTAMENTE los pasos y nombres oficiales
+    del documento 'Procesos_didacticos_Inicial_5_anos_2027.docx' según la competencia.
+    """
+    t = titulo.strip()
+    v = abs(int(variant or 0)) % 4
+
+    def _fmt(steps: List[tuple]) -> str:
+        return "\n".join(f"{name}: {desc}" for name, desc in steps)
+
+    if comp_id == "ps_identidad":
+        sets = [
+            [
+                ("Vivencia de experiencias", f"Los niños participan en un juego simbólico o dinámica corporal cercana a «{t}»."),
+                ("Reconocimiento de sí mismos", f"Identifican sus gustos, características personales y posibilidades al desarrollar «{t}»."),
+                ("Expresión de emociones", "Comparten con palabras, gestos o tarjetas de caritas cómo se sienten durante la experiencia."),
+                ("Valoración personal", "La docente refuerza con afecto sus logros y cualidades únicas, promoviendo la autoconfianza."),
+                ("Reflexión", f"En ronda conversan sobre lo vivido en «{t}» y cómo cuidarse y quererse a sí mismos."),
+            ],
+            [
+                ("Vivencia de experiencias", f"Exploramos situaciones cotidianas con títeres y espejos vinculadas a «{t}»."),
+                ("Reconocimiento de sí mismos", "Se observan y nombran lo que más les gusta de sí mismos y de sus compañeros."),
+                ("Expresión de emociones", "Representan con gestos y voz distintas emociones que surgen en «{t}»."),
+                ("Valoración personal", "Reciben palabras positivas del grupo valorando su esfuerzo y autonomía."),
+                ("Reflexión", f"Dialogan sobre qué aprendieron de sí mismos al participar en «{t}»."),
+            ],
+            [
+                ("Vivencia de experiencias", f"Vivencian dinámicas sensoriales y de movimiento inspiradas en «{t}»."),
+                ("Reconocimiento de sí mismos", "Reconocen lo que pueden hacer por sí solos y aquello en lo que desean mejorar."),
+                ("Expresión de emociones", "Expresan sus sentimientos mediante el dibujo y el diálogo respetuoso."),
+                ("Valoración personal", "Celebran en grupo la identidad y los talentos de cada niño y niña."),
+                ("Reflexión", f"Comentan qué les gustó más de conocerse mejor durante «{t}»."),
+            ],
+            [
+                ("Vivencia de experiencias", f"Dramatizan escenas breves de la vida diaria relacionadas con «{t}»."),
+                ("Reconocimiento de sí mismos", "Mencionan sus preferencias, hábitos y cualidades frente al grupo."),
+                ("Expresión de emociones", "Señalan con apoyos visuales qué emoción sienten y cómo regularla."),
+                ("Valoración personal", "Arman un mural donde cada niño destaca una cualidad especial suya."),
+                ("Reflexión", f"Reflexionan brevemente sobre la importancia de respetarse y valorarse en «{t}»."),
+            ],
+        ]
+        return _fmt(sets[v])
+
+    if comp_id == "ps_convive":
+        sets = [
+            [
+                ("Problematización", f"Se presenta una situación cotidiana o lámina sobre «{t}» que plantea un reto de convivencia."),
+                ("Análisis de situaciones", "Los niños observan y comentan qué está ocurriendo y cómo se sienten los involucrados."),
+                ("Diálogo y reflexión", "En asamblea escuchan distintas opiniones, reconociendo la importancia del respeto y los acuerdos."),
+                ("Toma de decisiones", f"Acuerdan normas o soluciones concretas para convivir mejor en «{t}»."),
+                ("Participación", "Ponen en práctica los acuerdos en una actividad grupal colaborativa y dibujan su compromiso."),
+            ],
+            [
+                ("Problematización", f"Mediante un títere se dramatiza un conflicto sencillo relacionado con «{t}»."),
+                ("Análisis de situaciones", "Identifican por qué ocurrió el problema y qué acciones ayudan o lastiman."),
+                ("Diálogo y reflexión", "Conversan en círculo expresando ideas con respeto y esperando su turno."),
+                ("Toma de decisiones", "Eligen democráticamente los acuerdos que pondrán en práctica en el aula."),
+                ("Participación", f"Ejecutan un juego cooperativo aplicando las decisiones tomadas en «{t}»."),
+            ],
+            [
+                ("Problematización", f"Observan un caso ilustrado sobre el cuidado del aula y los amigos vinculado a «{t}»."),
+                ("Análisis de situaciones", "Comparan conductas positivas y negativas expresando sus razones con sencillez."),
+                ("Diálogo y reflexión", "Reflexionan sobre cómo sentirse bien todos cuando compartimos y nos cuidamos."),
+                ("Toma de decisiones", "Definen compromisos grupales que la docente registra en un papelote."),
+                ("Participación", "Asumen pequeños roles de colaboración y estampan su firma o huella en los acuerdos."),
+            ],
+            [
+                ("Problematización", f"Se plantea un dilema breve con juguetes o materiales del salón relacionado con «{t}»."),
+                ("Análisis de situaciones", "Analizan juntos las consecuencias de no respetar turnos o normas."),
+                ("Diálogo y reflexión", "Dialogan proponiendo formas amables de resolver la situación."),
+                ("Toma de decisiones", "Seleccionan la mejor solución acordada por todos."),
+                ("Participación", f"Comparten materiales en equipo demostrando lo acordado durante «{t}»."),
+            ],
+        ]
+        return _fmt(sets[v])
+
+    if comp_id == "ps_religion":
+        sets = [
+            [
+                ("Observación de situaciones", f"Observan láminas o escenas cotidianas relacionadas con «{t}» y comentan lo que ven."),
+                ("Escucha y comprensión de relatos bíblicos", f"Escuchan un relato bíblico adaptado a la edad vinculado a «{t}» y responden preguntas sencillas."),
+                ("Reflexión", "Dialogan sobre el mensaje de amor, respeto y cuidado de la creación que deja el relato."),
+                ("Expresión", "Expresan lo comprendido mediante un dibujo, canto, oración breve o dramatización."),
+                ("Vivencia de valores", "Asumen un gesto concreto de cariño, ayuda o gratitud para practicarlo en el aula y en casa."),
+            ],
+            [
+                ("Observación de situaciones", f"Exploran objetos o imágenes de la vida diaria que nos acercan al tema «{t}»."),
+                ("Escucha y comprensión de relatos bíblicos", f"Con apoyo de imágenes grandes escuchan atentamente la narración bíblica de «{t}»."),
+                ("Reflexión", "Conversan en asamblea sobre cómo nos enseña a ser buenos amigos y agradecer."),
+                ("Expresión", "Plasman en una hoja o mural el momento del relato que más les conmovió."),
+                ("Vivencia de valores", "Proponen una acción amable para compartir con su familia o compañeros hoy."),
+            ],
+            [
+                ("Observación de situaciones", f"Analizan una breve escena con títeres sobre ayudar y compartir en «{t}»."),
+                ("Escucha y comprensión de relatos bíblicos", f"Escuchan y comentan un relato breve sobre el amor de Dios relacionado con «{t}»."),
+                ("Reflexión", "Reconocen la importancia de agradecer, perdonar y cuidar a los demás."),
+                ("Expresión", "Cantan una canción alegre y decoran una tarjeta o dibujo simbólico."),
+                ("Vivencia de valores", "Se comprometen a practicar el valor trabajado durante el juego y las rutinas."),
+            ],
+            [
+                ("Observación de situaciones", f"Identifican gestos de bondad y cuidado en fotografías presentadas para «{t}»."),
+                ("Escucha y comprensión de relatos bíblicos", f"Participan en la lectura ilustrada del relato bíblico asociado a «{t}»."),
+                ("Reflexión", "Dialogan con sencillez sobre qué nos invita a mejorar esta enseñanza."),
+                ("Expresión", "Realizan una oración de agradecimiento y representan el mensaje con plastilina o crayolas."),
+                ("Vivencia de valores", "Llevan un pequeño compromiso de amor y respeto para vivir en casa."),
+            ],
+        ]
+        return _fmt(sets[v])
+
+    if comp_id == "psico_motricidad":
+        sets = [
+            [
+                ("Asamblea", f"En ronda acordamos las normas de cuidado y uso de los materiales para «{t}»."),
+                ("Expresividad motriz", "Los niños exploran libremente el espacio y los materiales con movimientos espontáneos."),
+                ("Desarrollo de la actividad motriz", f"Realizan el circuito o juego motor de «{t}» con desplazamientos, equilibrio, saltos y coordinación."),
+                ("Relajación", "Vuelven a la calma respirando suave y escuchando música tranquila sobre colchonetas."),
+                ("Expresión gráfico-plástica", "Representan con dibujo o plastilina lo que más disfrutaron mover y jugar."),
+                ("Cierre", "Comparten brevemente su experiencia y su producción con el grupo."),
+            ],
+            [
+                ("Asamblea", f"Dialogamos en el patio sobre el juego de «{t}» y cómo cuidaremos nuestro cuerpo y al compañero."),
+                ("Expresividad motriz", "Experimentan distintas formas de moverse libremente al ritmo de la pandereta."),
+                ("Desarrollo de la actividad motriz", f"Participan en estaciones motrices de coordinación y equilibrio propias de «{t}»."),
+                ("Relajación", "Realizan estiramientos suaves y ejercicios de respiración profunda."),
+                ("Expresión gráfico-plástica", "Dibujan en su hoja el recorrido o movimiento corporal que más les gustó."),
+                ("Cierre", "Conversan en círculo sobre cómo se sintió su cuerpo antes y después de jugar."),
+            ],
+            [
+                ("Asamblea", f"Recordamos acuerdos de seguridad y exploramos visualmente los recursos para «{t}»."),
+                ("Expresividad motriz", "Se desplazan libremente con aros, cintas o telas según su iniciativa."),
+                ("Desarrollo de la actividad motriz", f"Superan retos corporales de saltos, giros y lanzamientos en «{t}»."),
+                ("Relajación", "Descansan con los ojos cerrados escuchando sonidos suaves de la naturaleza."),
+                ("Expresión gráfico-plástica", "Modelan o pintan su momento favorito de la sesión motriz."),
+                ("Cierre", "Exponen sus dibujos y verbalizan sus logros motores."),
+            ],
+            [
+                ("Asamblea", f"Nos reunimos para presentar los materiales y reglas de cuidado en «{t}»."),
+                ("Expresividad motriz", "Juegan corporalmente de manera libre expresando energía y creatividad."),
+                ("Desarrollo de la actividad motriz", f"Ejecutan dinámicas motrices cooperativas enfocadas en «{t}»."),
+                ("Relajación", "Regulan su respiración imaginando inflar y desinflar un globo."),
+                ("Expresión gráfico-plástica", "Plasman gráficamente lo vivido durante el circuito en el aula."),
+                ("Cierre", "Valoran su participación y la de sus compañeros con un aplauso."),
+            ],
+        ]
+        return _fmt(sets[v])
+
+    if comp_id == "com_lee":
+        sets = [
+            [
+                ("Antes de la lectura", f"Observan la portada e imágenes de «{t}» y formulan predicciones sobre de qué tratará."),
+                ("Durante la lectura", "Escuchan y siguen la lectura expresiva con pausas para comentar escenas e hipótesis."),
+                ("Después de la lectura", "Responden preguntas de comprensión, ordenan la secuencia y dibujan lo más importante."),
+            ],
+            [
+                ("Antes de la lectura", f"Identifican pistas visuales, títulos y personajes de «{t}» anticipando su contenido."),
+                ("Durante la lectura", "Participan en la lectura compartida señalando imágenes y gestos clave."),
+                ("Después de la lectura", "Reconstruyen la historia con sus propias palabras y expresan qué mensaje les dejó."),
+            ],
+            [
+                ("Antes de la lectura", f"Activan sus experiencias previas observando ilustraciones grandes de «{t}»."),
+                ("Durante la lectura", "Acompañan el relato con entonación y verifican si sus predicciones se cumplieron."),
+                ("Después de la lectura", "Elaboran un dibujo o secuencia gráfica del texto leído y la comparten."),
+            ],
+            [
+                ("Antes de la lectura", f"Exploran siluetas y tarjetas de «{t}» conversando sobre lo que creen que ocurrirá."),
+                ("Durante la lectura", "Leen junto a la docente el texto iconoverbal haciendo preguntas sencillas."),
+                ("Después de la lectura", "Opinan sobre los personajes y representan la escena favorita en papel."),
+            ],
+        ]
+        return _fmt(sets[v])
+
+    if comp_id == "com_escribe":
+        sets = [
+            [
+                ("Planificación", f"Acuerdan qué van a escribir en «{t}», para quién está dirigido y qué desean comunicar."),
+                ("Textualización", "Dictan sus ideas a la docente y escriben según su nivel de escritura usando trazos, grafismos, letras móviles y dibujos."),
+                ("Revisión", "Leen juntos el texto producido, verifican si se entiende su mensaje, lo mejoran y lo comparten."),
+            ],
+            [
+                ("Planificación", f"Organizan en un cuadro sencillo el propósito y destinatario del texto de «{t}»."),
+                ("Textualización", "Producen su texto con acompañamiento docente, respetando su escritura espontánea y creatividad."),
+                ("Revisión", "Escuchan la lectura de lo escrito, agregan detalles si es necesario y firman con su nombre."),
+            ],
+            [
+                ("Planificación", f"Dialogan sobre los elementos e ideas que incluirá «{t}» antes de empezar."),
+                ("Textualización", "Elaboran el mensaje mediante dictado colectivo y producción individual con apoyo visual."),
+                ("Revisión", "Revisan en grupo sus producciones, decoran la versión final y la colocan en el mural."),
+            ],
+            [
+                ("Planificación", f"Definen el tema, mensaje y forma de presentación para «{t}»."),
+                ("Textualización", "Escriben a su manera acompañando sus ideas con dibujos expresivos."),
+                ("Revisión", "Comparten lo que escribieron para comprobar si comunica lo que deseaban decir."),
+            ],
+        ]
+        return _fmt(sets[v])
+
+    if comp_id == "com_arte":
+        sets = [
+            [
+                ("Exploración y experimentación", f"Exploran libremente los materiales, colores, sonidos o movimientos propuestos para «{t}»."),
+                ("Desarrollo de la propuesta creativa", f"Crean su producción artística individual o grupal inspirada en «{t}»."),
+                ("Socialización", "Muestran sus creaciones en el mural o ronda, comentando qué hicieron."),
+                ("Reflexión", "Dialogan sobre cómo se sintieron al crear y qué materiales les gustó más usar."),
+            ],
+            [
+                ("Exploración y experimentación", f"Prueban texturas, herramientas y combinaciones sensoriales vinculadas a «{t}»."),
+                ("Desarrollo de la propuesta creativa", "Dan forma a su idea artística con autonomía y acompañamiento respetuoso."),
+                ("Socialización", "Presentan su obra a sus compañeros explicando sus colores o sonidos."),
+                ("Reflexión", "Expresan qué disfrutaron del proceso creativo y aprecian el trabajo de los demás."),
+            ],
+            [
+                ("Exploración y experimentación", f"Descubren ritmos, trazos o elementos plásticos relacionados con «{t}»."),
+                ("Desarrollo de la propuesta creativa", "Ejecutan su proyecto artístico combinando técnicas de su elección."),
+                ("Socialización", "Organizan una pequeña galería del aula para compartir sus producciones."),
+                ("Reflexión", "Comentan qué descubrieron al experimentar y qué les gustaría volver a intentar."),
+            ],
+            [
+                ("Exploración y experimentación", f"Manipulan libremente recursos expresivos del arte para inspirarse en «{t}»."),
+                ("Desarrollo de la propuesta creativa", "Construyen su creación personal expresando emociones e imaginación."),
+                ("Socialización", "Comparten con entusiasmo su obra frente al grupo."),
+                ("Reflexión", "Valoramos juntos la diversidad y belleza de cada creación."),
+            ],
+        ]
+        return _fmt(sets[v])
+
+    if comp_id in ("mat_cantidad", "mat_forma"):
+        sets = [
+            [
+                ("Familiarización con el problema", f"Comprenden mediante juego y material concreto en qué consiste el reto de «{t}»."),
+                ("Búsqueda y ejecución de estrategias", "Exploran, agrupan, comparan o construyen usando material concreto y su cuerpo para resolverlo."),
+                ("Socialización de representaciones", "Muestran y explican con sus propias palabras cómo resolvieron el reto usando objetos o dibujos."),
+                ("Reflexión y formalización", "Junto con la docente consolidan la noción matemática aprendida de forma sencilla."),
+                ("Planteamiento de otros problemas", "Aplican lo descubierto a una nueva situación cotidiana del aula."),
+            ],
+            [
+                ("Familiarización con el problema", f"Escuchan y observan la situación problemática lúdica sobre «{t}», identificando qué se busca resolver."),
+                ("Búsqueda y ejecución de estrategias", "Prueban diversas ideas manipulando bloques, tapitas o figuras en equipo."),
+                ("Socialización de representaciones", "Comparten sus estrategias y representaciones gráficas frente a sus compañeros."),
+                ("Reflexión y formalización", "Revisan juntos qué funcionó y verbalizan los conceptos matemáticos trabajados."),
+                ("Planteamiento de otros problemas", "Resuelven un reto corto adicional con otros objetos del salón."),
+            ],
+            [
+                ("Familiarización con el problema", f"Dialogan sobre el desafío matemático de «{t}» asegurando que todos comprendan la consigna."),
+                ("Búsqueda y ejecución de estrategias", "Vivencian el reto con el cuerpo y luego con material concreto estructurado y no estructurado."),
+                ("Socialización de representaciones", "Explican oralmente sus procedimientos y muestran sus registros en papel."),
+                ("Reflexión y formalización", "Formalizan la idea matemática principal a partir de sus propios hallazgos."),
+                ("Planteamiento de otros problemas", "Proponen o resuelven una variante divertida usando lo aprendido."),
+            ],
+            [
+                ("Familiarización con el problema", f"Observan los materiales y comentan con la docente el problema planteado en «{t}»."),
+                ("Búsqueda y ejecución de estrategias", "Aplican estrategias propias de conteo, clasificación o ubicación espacial."),
+                ("Socialización de representaciones", "Exponen sus trabajos concretos y gráficos comparando distintas soluciones."),
+                ("Reflexión y formalización", "Consolidan el aprendizaje nombrando con claridad las relaciones descubiertas."),
+                ("Planteamiento de otros problemas", "Llevan la noción aprendida a un juego rápido en los sectores del aula."),
+            ],
+        ]
+        return _fmt(sets[v])
+
+    if comp_id == "cyt_indaga":
+        sets = [
+            [
+                ("Problematización", f"Plantean una pregunta curiosa e investigable a partir de la observación de «{t}»."),
+                ("Planteamiento de hipótesis", "Expresan sus predicciones e ideas iniciales sobre qué ocurrirá y la docente las anota."),
+                ("Elaboración del plan de acción", "Acuerdan qué materiales e instrumentos sencillos usarán para investigar."),
+                ("Recojo y registro de datos", "Exploran, experimentan con lupas o recipientes y registran con dibujos lo observado."),
+                ("Análisis de resultados", "Comparan lo que descubrieron con sus hipótesis iniciales."),
+                ("Estructuración del saber construido", "Construyen juntos una conclusión sencilla sobre lo indagado."),
+                ("Evaluación y comunicación", f"Comparten sus hallazgos y dibujos de «{t}» explicando qué aprendieron."),
+            ],
+            [
+                ("Problematización", f"Observan muestras reales relacionadas con «{t}» y formulan una pregunta problema."),
+                ("Planteamiento de hipótesis", "Proponen posibles respuestas basadas en sus saberes previos."),
+                ("Elaboración del plan de acción", "Organizan los pasos y materiales seguros para realizar la exploración."),
+                ("Recojo y registro de datos", "Realizan la experiencia guiada anotando o dibujando sus observaciones."),
+                ("Análisis de resultados", "Revisan juntos los resultados para comprobar si coinciden con sus ideas previas."),
+                ("Estructuración del saber construido", "Verbalizan con apoyo docente la explicación del fenómeno observado."),
+                ("Evaluación y comunicación", "Exponen sus fichas de investigación a sus compañeros."),
+            ],
+            [
+                ("Problematización", f"Descubren una situación intrigante en «{t}» que despierta su curiosidad científica."),
+                ("Planteamiento de hipótesis", "Dictan sus predicciones en un papelote de hipótesis."),
+                ("Elaboración del plan de acción", "Seleccionan instrumentos de observación y normas de cuidado."),
+                ("Recojo y registro de datos", "Manipulan y observan atentamente, plasmando cambios mediante dibujos."),
+                ("Análisis de resultados", "Contrastan sus registros gráficos con lo que pensaban al inicio."),
+                ("Estructuración del saber construido", "Elaboran una idea final clara acorde a su edad."),
+                ("Evaluación y comunicación", "Presentan sus conclusiones en una breve rueda científica."),
+            ],
+            [
+                ("Problematización", f"Surgen preguntas a partir de un elemento natural o fenómeno de «{t}»."),
+                ("Planteamiento de hipótesis", "Comparten lo que creen que sucederá antes de experimentar."),
+                ("Elaboración del plan de acción", "Planifican cómo comprobar sus ideas paso a paso en equipo."),
+                ("Recojo y registro de datos", "Ejecutan la indagación y registran lo que ven con marcas o dibujos."),
+                ("Análisis de resultados", "Conversan sobre los datos obtenidos y resuelven dudas."),
+                ("Estructuración del saber construido", "Sintetizan el nuevo conocimiento en el mural del aula."),
+                ("Evaluación y comunicación", "Comunican lo que descubrieron y cómo cuidaron los materiales."),
+            ],
+        ]
+        return _fmt(sets[v])
+
+    # com_oral (por defecto)
+    sets = [
+        [
+            ("Antes del discurso", f"Se ubican en asamblea, acuerdan normas de escucha y se preparan para conversar sobre «{t}»."),
+            ("Durante el discurso", f"Expresan sus ideas, vivencias y respuestas sobre «{t}» usando gestos y vocabulario cotidiano, escuchando a sus compañeros."),
+            ("Después del discurso", "Dialogan sobre lo escuchado, rescatan las ideas principales y representan lo conversado con un dibujo."),
+        ],
+        [
+            ("Antes del discurso", f"Observan láminas o el material disparador de «{t}» y recuerdan esperar su turno para hablar."),
+            ("Durante el discurso", "Participan activamente en diálogos, rimas o juegos verbales manteniendo el tema."),
+            ("Después del discurso", "Comentan qué idea les gustó más y comparten su registro gráfico en grupo."),
+        ],
+        [
+            ("Antes del discurso", f"Activan sus saberes y preparan su voz e ideas para compartir en «{t}»."),
+            ("Durante el discurso", "Narran o responden preguntas sobre «{t}» en un clima de respeto y confianza."),
+            ("Después del discurso", "Sintetizan juntos los aportes en un papelote y valoran lo aprendido."),
+        ],
+        [
+            ("Antes del discurso", f"Acuerdan el propósito de la conversación y observan pistas visuales de «{t}»."),
+            ("Durante el discurso", "Intervienen con claridad y entusiasmo apoyándose en recursos no verbales."),
+            ("Después del discurso", "Recuerdan lo más importante del intercambio oral y lo plasman creativamente."),
+        ],
+    ]
+    return _fmt(sets[v])
+
+
+def _validate_uses_procesos_didacticos(act_text: str, chosen_comp: Dict[str, Any]) -> bool:
+    """Verifica que el texto generado por IA incluya >= 75% de los pasos oficiales en nombre literal."""
+    if not act_text or not act_text.strip():
+        return False
+    procesos = chosen_comp.get("procesos_didacticos") or []
+    if not procesos:
+        return True
+    act_low = act_text.lower()
+    hits = 0
+    for p in procesos:
+        paso = (p.get("paso") or "").strip().lower()
+        if paso and paso in act_low:
+            hits += 1
+    return (hits / len(procesos)) >= 0.75
+
+
 def _contextual_moments_for_title(
     titulo: str,
     nombre_proyecto: str,
@@ -2013,16 +2431,123 @@ def _instant_pedagogical_fields(
                     f"Un títere 'Profesor Chiflado' intenta resolver un misterio curioso frente a los niños y les pide convertirse "
                     f"en detectives científicos para «{t_clean}»."
                 ),
-                "act": (
-                    f"1) Planteamiento del misterio: El títere plantea la pregunta retadora sobre «{t_clean}» y escuchamos todas las ideas de los niños. "
-                    f"2) Manos a la ciencia: Realizamos la exploración guiada en cada mesa, comparando colores, texturas, pesos o reacciones. "
-                    f"3) Rueda científica: Cada equipo muestra su dibujo de conclusión y recibe su sello de 'Gran Investigador'."
-                ),
+                "act": _build_procesos_didacticos_desarrollo(t_clean, comp_id, variant=3),
                 "rec": [
                     "Títere científico y sellos motivadores",
                     "Materiales concretos de indagación por mesa",
                     "Cartulinas, crayolas y plumones",
                     "Mandiles o credenciales de investigadores",
+                ],
+            },
+        ]
+    elif comp_id == "ps_religion":
+        variants = [
+            {
+                "prop": (
+                    f"Que los niños y las niñas reconozcan el amor de Dios, la bondad y el respeto al prójimo "
+                    f"a través de la experiencia «{t_clean}»{proy_ref}."
+                ),
+                "des": (
+                    f"Expresa por propia iniciativa el amor y cuidado que recibe de su entorno ({edad}) "
+                    f"y participa en gestos de solidaridad y gratitud durante «{t_clean}»."
+                ),
+                "crit": [
+                    f"Escucha con atención el relato bíblico y comprende su mensaje principal en «{t_clean}».",
+                    "Expresa con dibujos, canto u oración lo que siente y aprendió.",
+                    "Propone y practica acciones de amor, ayuda y respeto con sus compañeros.",
+                ],
+                "evid": f"Dibujo o trabajo manual sobre la enseñanza de «{t_clean}» y compromiso oral de buen trato.",
+                "mot": (
+                    f"La docente presenta una 'Caja del Amor' con láminas y un corazón dorado para introducir "
+                    f"con dulzura el tema «{t_clean}»."
+                ),
+                "act": _build_procesos_didacticos_desarrollo(t_clean, comp_id, variant=0),
+                "rec": [
+                    "Biblia infantil o láminas ilustradas",
+                    "Caja decorada y corazón dorado",
+                    "Hojas bond, crayolas y papel de colores",
+                    "Cancionero o audio suave",
+                ],
+            },
+            {
+                "prop": (
+                    f"Que los niños y las niñas descubran valores de gratitud, solidaridad y cuidado de la creación "
+                    f"participando en «{t_clean}»{proy_ref}."
+                ),
+                "des": (
+                    f"Demuestra su amor al prójimo acogiendo y compartiendo con todos ({edad}) "
+                    f"durante la experiencia «{t_clean}»."
+                ),
+                "crit": [
+                    f"Participa con respeto en la escucha y diálogo sobre «{t_clean}».",
+                    "Reconoce valores como compartir, ayudar y agradecer.",
+                    "Representa gráficamente la enseñanza vivida hoy.",
+                ],
+                "evid": f"Ficha gráfica creativa y expresión oral de gratitud sobre «{t_clean}».",
+                "mot": (
+                    f"Entonamos una canción de agradecimiento y observamos fotografías de niños ayudándose "
+                    f"mutuamente para presentar «{t_clean}»."
+                ),
+                "act": _build_procesos_didacticos_desarrollo(t_clean, comp_id, variant=1),
+                "rec": [
+                    "Fotografías o tarjetas de valores",
+                    "Láminas del relato bíblico",
+                    "Plastilina, crayolas y stickers",
+                    "Equipo de sonido",
+                ],
+            },
+            {
+                "prop": (
+                    f"Que los niños y las niñas reflexionen sobre el cariño, el perdón y la convivencia armoniosa "
+                    f"a partir del relato de «{t_clean}»{proy_ref}."
+                ),
+                "des": (
+                    f"Participa en momentos de oración, canto y diálogo sobre valores cristianos ({edad}) "
+                    f"vinculados a «{t_clean}»."
+                ),
+                "crit": [
+                    f"Identifica actitudes positivas en el relato trabajado en «{t_clean}».",
+                    "Se expresa con cariño y respeto hacia sus compañeros.",
+                    "Asume un compromiso sencillo para practicar en casa.",
+                ],
+                "evid": f"Tarjeta de compromiso de valores decorada y participación en la oración sobre «{t_clean}».",
+                "mot": (
+                    f"Un títere amable llega al salón contando una situación de amistad y pide escuchar juntos "
+                    f"la enseñanza de «{t_clean}»."
+                ),
+                "act": _build_procesos_didacticos_desarrollo(t_clean, comp_id, variant=2),
+                "rec": [
+                    "Títere y láminas ilustradas",
+                    "Cartulinas pequeñas para tarjetas",
+                    "Plumones, colores y goma",
+                    "Mural de los valores",
+                ],
+            },
+            {
+                "prop": (
+                    f"Que los niños y las niñas vivencien valores de amor y cuidado hacia las personas y la naturaleza "
+                    f"durante «{t_clean}»{proy_ref}."
+                ),
+                "des": (
+                    f"Reconoce y agradece con espontaneidad lo bueno de su familia, amigos y entorno ({edad}) "
+                    f"al participar en «{t_clean}»."
+                ),
+                "crit": [
+                    f"Escucha con respeto el relato bíblico adaptado sobre «{t_clean}».",
+                    "Comunica con sus palabras cómo practicará el valor aprendido.",
+                    "Crea una expresión gráfica alusiva al mensaje.",
+                ],
+                "evid": f"Creación gráfica simbólica y registro grupal de acciones de amor en «{t_clean}».",
+                "mot": (
+                    f"Presentamos elementos de la naturaleza y láminas alegres para agradecer y motivar "
+                    f"el encuentro con «{t_clean}»."
+                ),
+                "act": _build_procesos_didacticos_desarrollo(t_clean, comp_id, variant=3),
+                "rec": [
+                    "Elementos naturales y láminas a color",
+                    "Papelote y plumones gruesos",
+                    "Hojas de aplicación y crayolas",
+                    "Audio musical instrumental",
                 ],
             },
         ]
@@ -2163,6 +2688,12 @@ def _instant_pedagogical_fields(
         comp_id=comp_id,
         variant=v,
     )
+    preg_retadora = _build_pregunta_retadora(t_clean, comp_id, variant=v)
+    strict_act = _build_procesos_didacticos_desarrollo(t_clean, comp_id, variant=v)
+    cie_enriquecido = (
+        f"Socialización y metacognición: {ctx_moments['cie']} "
+        "Valoramos las evidencias de los niños y brindamos retroalimentación positiva."
+    )
 
     if taller and taller.strip():
         t_name = taller.strip()
@@ -2185,8 +2716,9 @@ def _instant_pedagogical_fields(
         "evid": selected["evid"],
         "mot": ctx_moments["mot"],
         "sab": ctx_moments["sab"],
-        "act": ctx_moments["act"],
-        "cie": ctx_moments["cie"],
+        "preg": preg_retadora,
+        "act": strict_act,
+        "cie": cie_enriquecido,
         "tal": tal_txt,
         "tal_ini": tal_ini,
         "tal_des": tal_des,
@@ -2204,7 +2736,8 @@ def _assemble_session(
     fallback_fields: Dict[str, Any],
     variant: int = 0,
 ) -> Dict[str, Any]:
-    """Combina los campos generados por IA con respaldo pedagógico si algún campo vino vacío."""
+    """Combina los campos generados por IA con respaldo pedagógico si algún campo vino vacío,
+    garantizando el cumplimiento estricto de los procesos didácticos oficiales."""
     v = abs(int(variant or 0)) % 4
     prop = (fields.get("prop") or fallback_fields["prop"]).strip()
     des = (fields.get("des") or fallback_fields["des"]).strip()
@@ -2212,7 +2745,12 @@ def _assemble_session(
     evid = (fields.get("evid") or fallback_fields["evid"]).strip()
     mot = (fields.get("mot") or fallback_fields["mot"]).strip()
     sab = (fields.get("sab") or fallback_fields.get("sab") or "").strip()
-    act = (fields.get("act") or fallback_fields["act"]).strip()
+    preg = (fields.get("preg") or fallback_fields.get("preg") or _build_pregunta_retadora(titulo, str(chosen_comp["id"]), v)).strip()
+    raw_act = (fields.get("act") or "").strip()
+    if _validate_uses_procesos_didacticos(raw_act, chosen_comp):
+        act = raw_act
+    else:
+        act = fallback_fields["act"].strip()
     cie = (fields.get("cie") or fallback_fields.get("cie") or "").strip()
     tal_ini = (fields.get("tal_ini") or fallback_fields.get("tal_ini") or "").strip()
     tal_des = (fields.get("tal_des") or fallback_fields.get("tal_des") or "").strip()
@@ -2225,8 +2763,8 @@ def _assemble_session(
         "¿Cómo creen que lo realizaremos hoy? Se registran sus ideas en un papelote."
     )
     cierre_line = cie if cie else (
-        f"En asamblea realizamos la metacognición sobre «{titulo}»: ¿Qué aprendimos hoy? ¿Cómo lo hicimos? "
-        "¿Qué fue lo que más nos gustó? La docente felicita con afecto la participación de todos."
+        f"Socialización y metacognición: En asamblea comentamos lo realizado en «{titulo}»: ¿Qué aprendimos hoy? "
+        "¿Cómo lo hicimos? ¿Qué fue lo que más nos gustó? Valoramos las evidencias y brindamos retroalimentación positiva."
     )
 
     partes_secuencia = [
@@ -2251,6 +2789,7 @@ def _assemble_session(
         "INICIO:",
         f"Motivación:\n{mot}",
         saberes_line,
+        f"Pregunta retadora:\n{preg}",
         f"Propósito de la sesión:\nLa docente comunica con entusiasmo: «Hoy trabajaremos '{titulo}'. {prop}»",
         "DUA: Se emplean apoyos visuales, material concreto y lenguaje gestual para favorecer múltiples formas de comprensión.",
         "",
@@ -2303,6 +2842,7 @@ def _assemble_session(
         "competencia": str(chosen_comp["competencia"]),
         "estandar": str(chosen_comp["estandar"]),
         "capacidades": "\n".join(f"• {cap}" for cap in chosen_comp["capacidades"]),
+        "procesos_didacticos": [p.get("paso", "") for p in (chosen_comp.get("procesos_didacticos") or []) if p.get("paso")],
         "proposito": prop,
         "desempeno": des,
         "criterio_evaluacion": "\n".join(f"• {c}" for c in crit_list),
@@ -2313,15 +2853,30 @@ def _assemble_session(
     }
 
 
-def _build_plain_tag_prompt(titulo: str, taller: str, edad: str, variant: int = 0) -> str:
+def _build_plain_tag_prompt(
+    titulo: str,
+    taller: str,
+    edad: str,
+    variant: int = 0,
+    chosen_comp: Optional[Dict[str, Any]] = None,
+) -> str:
     taller_txt = f" | Taller: {taller}" if taller else ""
     var_hint = (
         f" (Propuesta creativa alternativa #{variant + 1}: usa una dinámica, motivación y materiales diferentes)"
         if variant > 0
         else ""
     )
+    proc_block = ""
+    if chosen_comp:
+        pasos = [p.get("paso", "") for p in (chosen_comp.get("procesos_didacticos") or []) if p.get("paso")]
+        if pasos:
+            pasos_txt = " -> ".join(f"{p}:" for p in pasos)
+            proc_block = (
+                f"\nPROCESOS DIDÁCTICOS OBLIGATORIOS (NO omitas ni cambies los nombres en ACTIVIDAD:): "
+                f"{pasos_txt}\n"
+            )
     return (
-        f"Sesión Educación Inicial ({edad}): {titulo}{taller_txt}{var_hint}\n"
+        f"Sesión Educación Inicial ({edad}): {titulo}{taller_txt}{var_hint}{proc_block}"
         "Empieza directamente con PROPOSITO: y completa cada línea con contenido corto, directo y 100% relacionado con el tema:\n"
         "PROPOSITO:\n"
         "DESEMPENO:\n"
@@ -2329,8 +2884,8 @@ def _build_plain_tag_prompt(titulo: str, taller: str, edad: str, variant: int = 
         "EVIDENCIA:\n"
         "MOTIVACION:\n"
         "SABERES:\n"
-        "ACTIVIDAD:\n"
-        "CIERRE:\n"
+        "ACTIVIDAD: (desarrolla usando exactamente los procesos didácticos obligatorios)\n"
+        "CIERRE: (incluye socialización, metacognición, valoración de evidencias y retroalimentación)\n"
         "TALLER:\n"
         "RECURSOS: material 1, material 2, material 3, material 4"
     )
@@ -2376,7 +2931,7 @@ async def generate_session_with_ollama(
     if not model or model.startswith("instant:"):
         return _assemble_session(fallback, titulo, fecha, taller, chosen_comp, fallback, variant=variant)
 
-    prompt = _build_plain_tag_prompt(titulo, taller, edad, variant=variant)
+    prompt = _build_plain_tag_prompt(titulo, taller, edad, variant=variant, chosen_comp=chosen_comp)
     temp = 0.75 if variant > 0 else 0.4
 
     if model.startswith("groq:"):
@@ -2446,7 +3001,7 @@ async def stream_session_with_ollama(
             yield json.dumps({"type": "done", "elapsed": round(time.time() - t0, 2), "sesion": sesion}) + "\n"
             return
 
-        prompt = _build_plain_tag_prompt(titulo, taller, edad, variant=variant)
+        prompt = _build_plain_tag_prompt(titulo, taller, edad, variant=variant, chosen_comp=chosen_comp)
         temp = 0.75 if variant > 0 else 0.4
 
         if model.startswith("groq:"):

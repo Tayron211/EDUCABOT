@@ -339,11 +339,58 @@ def _set_secuencia_didactica_cell_preserve_template(tc_el, text: str) -> None:
         "SABERES PREVIOS",
         "RESCATE DE SABERES",
         "DIÁLOGO DE SABERES",
+        "PREGUNTA RETADORA",
         "PROPÓSITO DE LA SESIÓN",
         "COMAMOS ALIMENTOS",
         "JUGAMOS EN EL PATIO",
         "TALLER:",
         "ACTIVIDADES DE SALIDA",
+    )
+    bold_didactic_prefixes = (
+        "Socialización y metacognición:",
+        "Vivencia de experiencias:",
+        "Reconocimiento de sí mismos:",
+        "Expresión de emociones:",
+        "Valoración personal:",
+        "Reflexión:",
+        "Problematización:",
+        "Análisis de situaciones:",
+        "Diálogo y reflexión:",
+        "Toma de decisiones:",
+        "Participación:",
+        "Observación de situaciones:",
+        "Escucha y comprensión de relatos bíblicos:",
+        "Expresión:",
+        "Vivencia de valores:",
+        "Asamblea:",
+        "Expresividad motriz:",
+        "Desarrollo de la actividad motriz:",
+        "Relajación:",
+        "Expresión gráfico-plástica:",
+        "Cierre:",
+        "Antes del discurso:",
+        "Durante el discurso:",
+        "Después del discurso:",
+        "Antes de la lectura:",
+        "Durante la lectura:",
+        "Después de la lectura:",
+        "Planificación:",
+        "Textualización:",
+        "Revisión:",
+        "Exploración y experimentación:",
+        "Desarrollo de la propuesta creativa:",
+        "Socialización:",
+        "Familiarización con el problema:",
+        "Búsqueda y ejecución de estrategias:",
+        "Socialización de representaciones:",
+        "Reflexión y formalización:",
+        "Planteamiento de otros problemas:",
+        "Planteamiento de hipótesis:",
+        "Elaboración del plan de acción:",
+        "Recojo y registro de datos:",
+        "Análisis de resultados:",
+        "Estructuración del saber construido:",
+        "Evaluación y comunicación:",
     )
     in_taller = False
 
@@ -426,6 +473,16 @@ def _set_secuencia_didactica_cell_preserve_template(tc_el, text: str) -> None:
             p.append(_make_run(m_sub.group(1), base_rPr=base_rPr, bold=True))
             if m_sub.group(2):
                 p.append(_make_run(m_sub.group(2), base_rPr=base_rPr, bold=False))
+            tc_el.append(p)
+            continue
+
+        # 4c. Procesos didácticos oficiales (etiqueta en negrita + descripción normal)
+        matched_dp = next((dp for dp in bold_didactic_prefixes if stripped.startswith(dp)), None)
+        if matched_dp:
+            rest_part = stripped[len(matched_dp) :]
+            p.append(_make_run(matched_dp, base_rPr=base_rPr, bold=True))
+            if rest_part:
+                p.append(_make_run(rest_part, base_rPr=base_rPr, bold=False))
             tc_el.append(p)
             continue
 

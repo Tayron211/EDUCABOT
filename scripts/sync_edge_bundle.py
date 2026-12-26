@@ -35,6 +35,8 @@ def extract_comp_templates():
                 "des": res["des"],
                 "crit": res["crit"],
                 "evid": res["evid"],
+                "preg": res["preg"],
+                "act": res["act"],
                 "rec": res["rec"],
             })
     return templates
@@ -572,9 +574,12 @@ export function generateSessionEdge({{
   const des = repl(tpl.des);
   const critList = (tpl.crit || []).map(repl);
   const evid = repl(tpl.evid);
+  const preg = repl(tpl.preg || `¿Qué queremos descubrir y compartir hoy en «${{tClean}}»?`);
+  const strictAct = repl(tpl.act || "");
   const recList = (tpl.rec || []).map(repl);
 
   const ctxMoments = contextualMomentsForTitle(tClean, tProy, compId, v);
+  const cieEnriquecido = `Socialización y metacognición: ${{ctxMoments.cie}} Valoramos las evidencias de los niños y brindamos retroalimentación positiva.`;
 
   const partesSecuencia = [
     "NOS SALUDAMOS CON ALEGRÍA",
@@ -594,15 +599,16 @@ export function generateSessionEdge({{
     "INICIO:",
     `Motivación:\\n${{ctxMoments.mot}}`,
     `Saberes previos:\\n${{ctxMoments.sab}}`,
+    `Pregunta retadora:\\n${{preg}}`,
     `Propósito de la sesión:\\nLa docente comunica con entusiasmo: «Hoy trabajaremos '${{tClean}}'. ${{prop}}»`,
     "DUA: Se emplean apoyos visuales, material concreto y lenguaje gestual para favorecer múltiples formas de comprensión.",
     "",
     "DESARROLLO:",
-    ctxMoments.act,
+    strictAct || ctxMoments.act,
     "DUA: Se respetan los ritmos y estilos de aprendizaje permitiendo expresarse de forma oral, gestual, manipulativa o gráfica.",
     "",
     "CIERRE:",
-    ctxMoments.cie,
+    cieEnriquecido,
     "",
     "COMAMOS ALIMENTOS NUTRITIVOS PARA CRECER SANOS Y FUERTES",
     "JUGAMOS EN EL PATIO RESPETÁNDONOS Y CUIDÁNDONOS",
@@ -628,6 +634,7 @@ export function generateSessionEdge({{
     competencia: String(chosenComp.competencia),
     estandar: String(chosenComp.estandar),
     capacidades: (chosenComp.capacidades || []).map((c) => `• ${{c}}`).join("\\n"),
+    procesos_didacticos: (chosenComp.procesos_didacticos || []).map((p) => p.paso).filter(Boolean),
     proposito: prop,
     desempeno: des,
     criterio_evaluacion: critList.map((c) => `• ${{c}}`).join("\\n"),

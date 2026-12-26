@@ -15,6 +15,21 @@ export const COMPETENCIAS_INICIAL = [
       "Interactúa estratégicamente con distintos interlocutores.",
       "Reflexiona y evalúa la forma, el contenido y contexto del texto oral."
     ],
+    "procesos_didacticos": [
+      {
+        "paso": "Antes del discurso",
+        "descripcion": "Se define para qué y con quién se comunicará; organiza lo que desea expresar."
+      },
+      {
+        "paso": "Durante el discurso",
+        "descripcion": "Expresa ideas, narra, describe, pregunta, responde e interactúa; escucha a los demás."
+      },
+      {
+        "paso": "Después del discurso",
+        "descripcion": "Comenta lo comunicado, recupera información y reflexiona sobre lo expresado."
+      }
+    ],
+    "consideracion_didactica": "Esta secuencia es una adaptación orientadora para situaciones de comunicación oral en Inicial.",
     "keywords": [
       "proyecto",
       "conversamos",
@@ -46,6 +61,20 @@ export const COMPETENCIAS_INICIAL = [
       "Infiere e interpreta información del texto escrito.",
       "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito."
     ],
+    "procesos_didacticos": [
+      {
+        "paso": "Antes de la lectura",
+        "descripcion": "Observa la portada, imágenes y título; activa saberes previos y formula predicciones."
+      },
+      {
+        "paso": "Durante la lectura",
+        "descripcion": "Escucha o explora el texto, construye significados, anticipa acontecimientos y responde preguntas."
+      },
+      {
+        "paso": "Después de la lectura",
+        "descripcion": "Comenta, interpreta, relaciona información y expresa opiniones sobre el texto."
+      }
+    ],
     "keywords": [
       "lee",
       "leemos",
@@ -72,6 +101,21 @@ export const COMPETENCIAS_INICIAL = [
       "Utiliza convenciones del lenguaje escrito de forma pertinente.",
       "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito."
     ],
+    "procesos_didacticos": [
+      {
+        "paso": "Planificación",
+        "descripcion": "Conversa sobre qué escribirá, para quién y con qué propósito."
+      },
+      {
+        "paso": "Textualización",
+        "descripcion": "Produce sus ideas mediante dibujos, grafismos, letras y escrituras de acuerdo con sus hipótesis."
+      },
+      {
+        "paso": "Revisión",
+        "descripcion": "Observa lo producido, comenta si comunica lo que quería y realiza ajustes con acompañamiento docente."
+      }
+    ],
+    "consideracion_didactica": "Se valoran las aproximaciones a la escritura; no se exige que todos escriban convencionalmente.",
     "keywords": [
       "escribe",
       "escribimos",
@@ -93,6 +137,24 @@ export const COMPETENCIAS_INICIAL = [
       "Explora y experimenta los lenguajes del arte.",
       "Aplica procesos creativos.",
       "Socializa sus procesos y proyectos."
+    ],
+    "procesos_didacticos": [
+      {
+        "paso": "Exploración y experimentación",
+        "descripcion": "Prueba materiales, sonidos, movimientos, gestos y recursos artísticos."
+      },
+      {
+        "paso": "Desarrollo de la propuesta creativa",
+        "descripcion": "Combina recursos y desarrolla ideas propias mediante uno o más lenguajes artísticos."
+      },
+      {
+        "paso": "Socialización",
+        "descripcion": "Comparte sus procesos y producciones con otros."
+      },
+      {
+        "paso": "Reflexión",
+        "descripcion": "Comenta qué hizo, cómo lo hizo y qué descubrió."
+      }
     ],
     "keywords": [
       "canciones",
@@ -122,6 +184,28 @@ export const COMPETENCIAS_INICIAL = [
       "Traduce cantidades a expresiones numéricas.",
       "Comunica su comprensión sobre los números y las operaciones.",
       "Usa estrategias y procedimientos de estimación y cálculo."
+    ],
+    "procesos_didacticos": [
+      {
+        "paso": "Familiarización con el problema",
+        "descripcion": "Comprende la situación y reconoce qué necesita averiguar o resolver."
+      },
+      {
+        "paso": "Búsqueda y ejecución de estrategias",
+        "descripcion": "Propone y prueba formas de resolver utilizando objetos, materiales y acciones."
+      },
+      {
+        "paso": "Socialización de representaciones",
+        "descripcion": "Muestra y explica sus procedimientos mediante material concreto, gestos, dibujos o expresiones verbales."
+      },
+      {
+        "paso": "Reflexión y formalización",
+        "descripcion": "Revisa lo realizado y reconoce las relaciones matemáticas involucradas, con mediación docente."
+      },
+      {
+        "paso": "Planteamiento de otros problemas",
+        "descripcion": "Enfrenta nuevas situaciones vinculadas con lo aprendido."
+      }
     ],
     "keywords": [
       "contando",
@@ -153,6 +237,28 @@ export const COMPETENCIAS_INICIAL = [
       "Comunica su comprensión sobre las formas y relaciones geométricas.",
       "Usa estrategias y procedimientos para orientarse en el espacio."
     ],
+    "procesos_didacticos": [
+      {
+        "paso": "Familiarización con el problema",
+        "descripcion": "Comprende la situación espacial o geométrica planteada."
+      },
+      {
+        "paso": "Búsqueda y ejecución de estrategias",
+        "descripcion": "Explora, manipula, construye, se desplaza y prueba soluciones."
+      },
+      {
+        "paso": "Socialización de representaciones",
+        "descripcion": "Comunica sus procedimientos mediante movimientos, objetos, construcciones, dibujos y explicaciones."
+      },
+      {
+        "paso": "Reflexión y formalización",
+        "descripcion": "Reconoce relaciones de forma, ubicación, desplazamiento y orientación."
+      },
+      {
+        "paso": "Planteamiento de otros problemas",
+        "descripcion": "Aplica lo aprendido en nuevas situaciones espaciales."
+      }
+    ],
     "keywords": [
       "figuras geométricas",
       "círculo",
@@ -179,6 +285,28 @@ export const COMPETENCIAS_INICIAL = [
       "Interactúa con todas las personas.",
       "Construye normas, y asume acuerdos y leyes.",
       "Participa en acciones que promueven el bienestar común."
+    ],
+    "procesos_didacticos": [
+      {
+        "paso": "Problematización",
+        "descripcion": "Se presenta una situación cotidiana relacionada con la convivencia."
+      },
+      {
+        "paso": "Análisis de situaciones",
+        "descripcion": "Observan lo ocurrido, identifican a los involucrados y comentan posibles consecuencias."
+      },
+      {
+        "paso": "Diálogo y reflexión",
+        "descripcion": "Expresan sus ideas y escuchan las opiniones de sus compañeros."
+      },
+      {
+        "paso": "Toma de decisiones",
+        "descripcion": "Proponen soluciones y acuerdos para atender la situación."
+      },
+      {
+        "paso": "Participación",
+        "descripcion": "Ponen en práctica acciones que favorecen el bienestar común."
+      }
     ],
     "keywords": [
       "inclusión",
@@ -209,6 +337,28 @@ export const COMPETENCIAS_INICIAL = [
       "Se valora a sí mismo.",
       "Autorregula sus emociones."
     ],
+    "procesos_didacticos": [
+      {
+        "paso": "Vivencia de experiencias",
+        "descripcion": "Participan en situaciones que les permiten conocerse y reconocerse."
+      },
+      {
+        "paso": "Reconocimiento de sí mismos",
+        "descripcion": "Identifican características, cualidades, gustos, preferencias y posibilidades."
+      },
+      {
+        "paso": "Expresión de emociones",
+        "descripcion": "Comunican lo que sienten y reconocen progresivamente las emociones de los demás."
+      },
+      {
+        "paso": "Valoración personal",
+        "descripcion": "Reconocen sus fortalezas y aquello que pueden seguir desarrollando."
+      },
+      {
+        "paso": "Reflexión",
+        "descripcion": "Comentan cómo se sienten y cómo sus acciones influyen en sí mismos y en los demás."
+      }
+    ],
     "keywords": [
       "emociones",
       "identidad",
@@ -226,6 +376,55 @@ export const COMPETENCIAS_INICIAL = [
     ]
   },
   {
+    "id": "ps_religion",
+    "area": "PERSONAL SOCIAL",
+    "competencia": "Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas.",
+    "estandar": "Realiza acciones por propia iniciativa para agradecer el amor que recibe de su familia y de su entorno. Participa de acciones que muestren su solidaridad y generosidad hacia su prójimo como muestra del amor que recibe de Dios.",
+    "capacidades": [
+      "Conoce a Dios y asume su identidad religiosa y espiritual como persona digna, libre y trascendente.",
+      "Cultiva y valora las manifestaciones religiosas de su entorno argumentando su fe de manera comprensible y respetuosa."
+    ],
+    "procesos_didacticos": [
+      {
+        "paso": "Observación de situaciones",
+        "descripcion": "De la vida cotidiana relacionadas con el amor, el cuidado y la solidaridad."
+      },
+      {
+        "paso": "Escucha y comprensión de relatos bíblicos",
+        "descripcion": "Y otras narraciones propias de la experiencia religiosa."
+      },
+      {
+        "paso": "Reflexión",
+        "descripcion": "Sobre el amor de Dios y su relación con la vida cotidiana."
+      },
+      {
+        "paso": "Expresión",
+        "descripcion": "De experiencias, sentimientos y preguntas vinculadas con su vivencia espiritual."
+      },
+      {
+        "paso": "Vivencia de valores",
+        "descripcion": "Mediante acciones de amor, respeto, ayuda y solidaridad."
+      }
+    ],
+    "keywords": [
+      "dios",
+      "jesus",
+      "jesús",
+      "navidad",
+      "oración",
+      "oracion",
+      "relato bíblico",
+      "biblia",
+      "solidaridad",
+      "amor",
+      "bendición",
+      "gracias",
+      "fe",
+      "religión",
+      "religion"
+    ]
+  },
+  {
     "id": "psico_motricidad",
     "area": "PSICOMOTRIZ",
     "competencia": "Se desenvuelve de manera autónoma a través de su motricidad.",
@@ -233,6 +432,32 @@ export const COMPETENCIAS_INICIAL = [
     "capacidades": [
       "Comprende su cuerpo.",
       "Se expresa corporalmente."
+    ],
+    "procesos_didacticos": [
+      {
+        "paso": "Asamblea",
+        "descripcion": "Diálogo inicial, presentación de materiales y construcción de acuerdos de cuidado."
+      },
+      {
+        "paso": "Expresividad motriz",
+        "descripcion": "Movimiento libre y exploración de las posibilidades del cuerpo."
+      },
+      {
+        "paso": "Desarrollo de la actividad motriz",
+        "descripcion": "Experiencias de desplazamiento, equilibrio, coordinación, saltos, giros y manipulación."
+      },
+      {
+        "paso": "Relajación",
+        "descripcion": "Respiración, descanso y recuperación progresiva de la calma."
+      },
+      {
+        "paso": "Expresión gráfico-plástica",
+        "descripcion": "Representación de lo vivido mediante dibujos, modelado u otras formas expresivas, cuando corresponda."
+      },
+      {
+        "paso": "Cierre",
+        "descripcion": "Verbalización de la experiencia y reflexión sobre los movimientos, retos y descubrimientos."
+      }
     ],
     "keywords": [
       "motricidad",
@@ -262,6 +487,36 @@ export const COMPETENCIAS_INICIAL = [
       "Analiza datos e información.",
       "Evalúa y comunica el proceso y resultado de su indagación."
     ],
+    "procesos_didacticos": [
+      {
+        "paso": "Problematización",
+        "descripcion": "Observa un hecho o fenómeno y plantea preguntas que pueden investigarse."
+      },
+      {
+        "paso": "Planteamiento de hipótesis",
+        "descripcion": "Expresa posibles respuestas o explicaciones a sus preguntas."
+      },
+      {
+        "paso": "Elaboración del plan de acción",
+        "descripcion": "Propone qué hará, qué materiales utilizará y cómo recogerá información."
+      },
+      {
+        "paso": "Recojo y registro de datos",
+        "descripcion": "Observa, explora, manipula, experimenta y registra sus hallazgos mediante dibujos, marcas, fotografías u otros recursos."
+      },
+      {
+        "paso": "Análisis de resultados",
+        "descripcion": "Compara la información obtenida y revisa sus ideas iniciales."
+      },
+      {
+        "paso": "Estructuración del saber construido",
+        "descripcion": "Construye explicaciones sencillas basadas en lo observado y registrado."
+      },
+      {
+        "paso": "Evaluación y comunicación",
+        "descripcion": "Comunica sus descubrimientos y comenta qué hizo y qué aprendió."
+      }
+    ],
     "keywords": [
       "experimento",
       "planta",
@@ -284,52 +539,130 @@ export const COMPETENCIAS_SUMMARY = [
   {
     "id": "com_oral",
     "area": "COMUNICACIÓN",
-    "competencia": "Se comunica oralmente en su lengua materna."
+    "competencia": "Se comunica oralmente en su lengua materna.",
+    "procesos_didacticos": [
+      "Antes del discurso",
+      "Durante el discurso",
+      "Después del discurso"
+    ]
   },
   {
     "id": "com_lee",
     "area": "COMUNICACIÓN",
-    "competencia": "Lee diversos tipos de textos escritos en su lengua materna."
+    "competencia": "Lee diversos tipos de textos escritos en su lengua materna.",
+    "procesos_didacticos": [
+      "Antes de la lectura",
+      "Durante la lectura",
+      "Después de la lectura"
+    ]
   },
   {
     "id": "com_escribe",
     "area": "COMUNICACIÓN",
-    "competencia": "Escribe diversos tipos de textos en su lengua materna."
+    "competencia": "Escribe diversos tipos de textos en su lengua materna.",
+    "procesos_didacticos": [
+      "Planificación",
+      "Textualización",
+      "Revisión"
+    ]
   },
   {
     "id": "com_arte",
     "area": "COMUNICACIÓN",
-    "competencia": "Crea proyectos desde los lenguajes artísticos."
+    "competencia": "Crea proyectos desde los lenguajes artísticos.",
+    "procesos_didacticos": [
+      "Exploración y experimentación",
+      "Desarrollo de la propuesta creativa",
+      "Socialización",
+      "Reflexión"
+    ]
   },
   {
     "id": "mat_cantidad",
     "area": "MATEMÁTICA",
-    "competencia": "Resuelve problemas de cantidad."
+    "competencia": "Resuelve problemas de cantidad.",
+    "procesos_didacticos": [
+      "Familiarización con el problema",
+      "Búsqueda y ejecución de estrategias",
+      "Socialización de representaciones",
+      "Reflexión y formalización",
+      "Planteamiento de otros problemas"
+    ]
   },
   {
     "id": "mat_forma",
     "area": "MATEMÁTICA",
-    "competencia": "Resuelve problemas de forma, movimiento y localización."
+    "competencia": "Resuelve problemas de forma, movimiento y localización.",
+    "procesos_didacticos": [
+      "Familiarización con el problema",
+      "Búsqueda y ejecución de estrategias",
+      "Socialización de representaciones",
+      "Reflexión y formalización",
+      "Planteamiento de otros problemas"
+    ]
   },
   {
     "id": "ps_convive",
     "area": "PERSONAL SOCIAL",
-    "competencia": "Convive y participa democráticamente en la búsqueda del bien común."
+    "competencia": "Convive y participa democráticamente en la búsqueda del bien común.",
+    "procesos_didacticos": [
+      "Problematización",
+      "Análisis de situaciones",
+      "Diálogo y reflexión",
+      "Toma de decisiones",
+      "Participación"
+    ]
   },
   {
     "id": "ps_identidad",
     "area": "PERSONAL SOCIAL",
-    "competencia": "Construye su identidad."
+    "competencia": "Construye su identidad.",
+    "procesos_didacticos": [
+      "Vivencia de experiencias",
+      "Reconocimiento de sí mismos",
+      "Expresión de emociones",
+      "Valoración personal",
+      "Reflexión"
+    ]
+  },
+  {
+    "id": "ps_religion",
+    "area": "PERSONAL SOCIAL",
+    "competencia": "Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas.",
+    "procesos_didacticos": [
+      "Observación de situaciones",
+      "Escucha y comprensión de relatos bíblicos",
+      "Reflexión",
+      "Expresión",
+      "Vivencia de valores"
+    ]
   },
   {
     "id": "psico_motricidad",
     "area": "PSICOMOTRIZ",
-    "competencia": "Se desenvuelve de manera autónoma a través de su motricidad."
+    "competencia": "Se desenvuelve de manera autónoma a través de su motricidad.",
+    "procesos_didacticos": [
+      "Asamblea",
+      "Expresividad motriz",
+      "Desarrollo de la actividad motriz",
+      "Relajación",
+      "Expresión gráfico-plástica",
+      "Cierre"
+    ]
   },
   {
     "id": "cyt_indaga",
     "area": "CIENCIA Y TECNOLOGÍA",
-    "competencia": "Indaga mediante métodos científicos para construir sus conocimientos."
+    "competencia": "Indaga mediante métodos científicos para construir sus conocimientos.",
+    "procesos_didacticos": [
+      "Problematización",
+      "Planteamiento de hipótesis",
+      "Elaboración del plan de acción",
+      "Recojo y registro de datos",
+      "Análisis de resultados",
+      "Estructuración del saber construido",
+      "Evaluación y comunicación"
+    ]
   }
 ];
 
@@ -519,6 +852,8 @@ export const COMP_TEMPLATES = {
         "Participa activamente en los juegos verbales o diálogos propuestos."
       ],
       "evid": "Participación oral en asamblea, juegos verbales (palmadas/diálogos) y dibujo sobre «__TITULO__».",
+      "preg": "¿Qué queremos descubrir y compartir hoy en «__TITULO__»?",
+      "act": "Antes del discurso: Se ubican en asamblea, acuerdan normas de escucha y se preparan para conversar sobre «__TITULO__».\nDurante el discurso: Expresan sus ideas, vivencias y respuestas sobre «__TITULO__» usando gestos y vocabulario cotidiano, escuchando a sus compañeros.\nDespués del discurso: Dialogan sobre lo escuchado, rescatan las ideas principales y representan lo conversado con un dibujo.",
       "rec": [
         "Caja sorpresa decorada",
         "Tarjetas léxicas e imágenes grandes a color",
@@ -535,6 +870,8 @@ export const COMP_TEMPLATES = {
         "Disfruta de los juegos de expresión oral respetando la palabra de sus amigos."
       ],
       "evid": "Expresión oral con el 'Micrófono Mágico', registro de aportes en papelote y dibujo creativo de «__TITULO__».",
+      "preg": "¿Cómo podemos expresar nuestras ideas sobre «__TITULO__» escuchando con respeto a los demás?",
+      "act": "Antes del discurso: Observan láminas o el material disparador de «__TITULO__» y recuerdan esperar su turno para hablar.\nDurante el discurso: Participan activamente en diálogos, rimas o juegos verbales manteniendo el tema.\nDespués del discurso: Comentan qué idea les gustó más y comparten su registro gráfico en grupo.",
       "rec": [
         "Micrófono mágico decorado y ruleta de imágenes",
         "Cojines para asamblea y pizarra acrílica",
@@ -551,6 +888,8 @@ export const COMP_TEMPLATES = {
         "Opina sobre lo que más le gustó de las ideas compartidas en el aula."
       ],
       "evid": "Mesa redonda infantil, lluvia de ideas en mural y representación gráfica sobre «__TITULO__».",
+      "preg": "¿Qué pasaría si todos participamos con nuestras propuestas en «__TITULO__»?",
+      "act": "Antes del discurso: Activan sus saberes y preparan su voz e ideas para compartir en «__TITULO__».\nDurante el discurso: Narran o responden preguntas sobre «{t}» en un clima de respeto y confianza.\nDespués del discurso: Sintetizan juntos los aportes en un papelote y valoran lo aprendido.",
       "rec": [
         "Peluche viajero y bolso con tarjetas preguntonas",
         "Ovillo de lana de color para la dinámica de diálogo",
@@ -567,6 +906,8 @@ export const COMP_TEMPLATES = {
         "Interviene pertinentemente en los diálogos respetando los acuerdos del salón."
       ],
       "evid": "Juegos verbales rítmicos, diálogo grupal y ficha ilustrada sobre «__TITULO__».",
+      "preg": "¿De qué manera nos organizaremos para dialogar y aprender juntos en «__TITULO__»?",
+      "act": "Antes del discurso: Acuerdan el propósito de la conversación y observan pistas visuales de «__TITULO__».\nDurante el discurso: Intervienen con claridad y entusiasmo apoyándose en recursos no verbales.\nDespués del discurso: Recuerdan lo más importante del intercambio oral y lo plasman creativamente.",
       "rec": [
         "Televisor didáctico de cartón y rollo de láminas",
         "Tarjetas de vocabulario e instrumentos de percusión",
@@ -585,6 +926,8 @@ export const COMP_TEMPLATES = {
         "Expresa con sus palabras qué le gustó o qué mensaje descubrió."
       ],
       "evid": "Participación oral en la lectura de imágenes, predicciones registradas en papelote y dibujo sobre «__TITULO__».",
+      "preg": "¿Qué pistas nos dan las imágenes y palabras para descubrir el mensaje de «__TITULO__»?",
+      "act": "Antes de la lectura: Observan la portada e imágenes de «__TITULO__» y formulan predicciones sobre de qué tratará.\nDurante la lectura: Escuchan y siguen la lectura expresiva con pausas para comentar escenas e hipótesis.\nDespués de la lectura: Responden preguntas de comprensión, ordenan la secuencia y dibujan lo más importante.",
       "rec": [
         "Sobre gigante motivador y pañuelo de colores",
         "Afiche, cuento ilustrado o láminas grandes de lectura",
@@ -601,6 +944,8 @@ export const COMP_TEMPLATES = {
         "Opina espontáneamente sobre lo que más le impactó del texto."
       ],
       "evid": "Secuencia de tarjetas ilustradas ordenadas en equipo y representación del personaje favorito de «__TITULO__».",
+      "preg": "¿Qué creen que sucederá en «__TITULO__» y cómo podemos comprobar nuestras ideas al leer?",
+      "act": "Antes de la lectura: Identifican pistas visuales, títulos y personajes de «__TITULO__» anticipando su contenido.\nDurante la lectura: Participan en la lectura compartida señalando imágenes y gestos clave.\nDespués de la lectura: Reconstruyen la historia con sus propias palabras y expresan qué mensaje les dejó.",
       "rec": [
         "Teatrino Kamishibai y campanita musical",
         "Láminas secuenciales grandes de la lectura",
@@ -617,6 +962,8 @@ export const COMP_TEMPLATES = {
         "Participa con entusiasmo en el juego de lectura compartida."
       ],
       "evid": "Lectura colectiva de pictogramas/afiche y elaboración de un marcador o ficha gráfica sobre «__TITULO__».",
+      "preg": "¿Quiénes serán los protagonistas y qué nos querrá enseñar «__TITULO__»?",
+      "act": "Antes de la lectura: Activan sus experiencias previas observando ilustraciones grandes de «__TITULO__».\nDurante la lectura: Acompañan el relato con entonación y verifican si sus predicciones se cumplieron.\nDespués de la lectura: Elaboran un dibujo o secuencia gráfica del texto leído y la comparten.",
       "rec": [
         "Bolso de cartero y pergamino con cintas",
         "Papelote con texto iconoverbal (pictogramas)",
@@ -633,6 +980,8 @@ export const COMP_TEMPLATES = {
         "Escucha atentamente la lectura respetando los turnos de comentario."
       ],
       "evid": "Diálogo literario en alfombra y modelado/dibujo sobre la enseñanza de «__TITULO__».",
+      "preg": "¿Cómo podremos entender y contar con nuestras propias palabras lo que dice «__TITULO__»?",
+      "act": "Antes de la lectura: Exploran siluetas y tarjetas de «__TITULO__» conversando sobre lo que creen que ocurrirá.\nDurante la lectura: Leen junto a la docente el texto iconoverbal haciendo preguntas sencillas.\nDespués de la lectura: Opinan sobre los personajes y representan la escena favorita en papel.",
       "rec": [
         "Alfombra, cojines y lupa gigante de cartón",
         "Dado preguntón de comprensión lectora",
@@ -651,6 +1000,8 @@ export const COMP_TEMPLATES = {
         "Comenta a la docente y compañeros qué quiso comunicar en su producción."
       ],
       "evid": "Producción gráfica/escrita espontánea y texto dictado a la docente durante «__TITULO__».",
+      "preg": "¿Qué necesitamos planificar y escribir para que todos comprendan nuestro mensaje en «__TITULO__»?",
+      "act": "Planificación: Acuerdan qué van a escribir en «__TITULO__», para quién está dirigido y qué desean comunicar.\nTextualización: Dictan sus ideas a la docente y escriben según su nivel de escritura usando trazos, grafismos, letras móviles y dibujos.\nRevisión: Leen juntos el texto producido, verifican si se entiende su mensaje, lo mejoran y lo comparten.",
       "rec": [
         "Títere motivador y tarjetas de secuencias",
         "Papelotes, plumones gruesos y limpiatipo",
@@ -667,6 +1018,8 @@ export const COMP_TEMPLATES = {
         "Revisa su producción con ayuda de la docente y la decora con creatividad."
       ],
       "evid": "Tarjeta, cartel o nota elaborada con escritura espontánea y firma con su nombre en «__TITULO__».",
+      "preg": "¿Para quién escribiremos hoy en «__TITULO__» y cómo expresaremos nuestras ideas?",
+      "act": "Planificación: Organizan en un cuadro sencillo el propósito y destinatario del texto de «__TITULO__».\nTextualización: Producen su texto con acompañamiento docente, respetando su escritura espontánea y creatividad.\nRevisión: Escuchan la lectura de lo escrito, agregan detalles si es necesario y firman con su nombre.",
       "rec": [
         "Buzón decorado y sobres de colores",
         "Cuadro planificador en papelote",
@@ -683,6 +1036,8 @@ export const COMP_TEMPLATES = {
         "Participa en la lectura final y revisión del texto creado en grupo."
       ],
       "evid": "Libro o mural colectivo ilustrado y escrito por los niños sobre «__TITULO__».",
+      "preg": "¿Cómo podemos organizar nuestros trazos, dibujos y palabras para crear «__TITULO__»?",
+      "act": "Planificación: Dialogan sobre los elementos e ideas que incluirá «__TITULO__» antes de empezar.\nTextualización: Elaboran el mensaje mediante dictado colectivo y producción individual con apoyo visual.\nRevisión: Revisan en grupo sus producciones, decoran la versión final y la colocan en el mural.",
       "rec": [
         "Cubo cuentacuentos con imágenes en cada cara",
         "Papelotes, plumones y cinta decorativa",
@@ -699,6 +1054,8 @@ export const COMP_TEMPLATES = {
         "Explica con entusiasmo qué escribió o dibujó en su producción."
       ],
       "evid": "Trazos sensoriales en bandejas, armado con letras móviles y ficha de escritura espontánea de «__TITULO__».",
+      "preg": "¿Qué debería decir nuestro texto de «__TITULO__» para que quede claro y bonito?",
+      "act": "Planificación: Definen el tema, mensaje y forma de presentación para «__TITULO__».\nTextualización: Escriben a su manera acompañando sus ideas con dibujos expresivos.\nRevisión: Comparten lo que escribieron para comprobar si comunica lo que deseaban decir.",
       "rec": [
         "Maleta con letras en relieve y tarjetas léxicas",
         "Bandejas sensoriales con sémola o arena de colores",
@@ -717,6 +1074,8 @@ export const COMP_TEMPLATES = {
         "Comparte y valora su participación y la de sus compañeros."
       ],
       "evid": "Expresión artística vivencial (danza, canto o producción plástica) realizada en «__TITULO__».",
+      "preg": "¿Qué materiales, sonidos o movimientos podemos explorar para crear nuestra propia obra en «__TITULO__»?",
+      "act": "Exploración y experimentación: Exploran libremente los materiales, colores, sonidos o movimientos propuestos para «__TITULO__».\nDesarrollo de la propuesta creativa: Crean su producción artística individual o grupal inspirada en «__TITULO__».\nSocialización: Muestran sus creaciones en el mural o ronda, comentando qué hicieron.\nReflexión: Dialogan sobre cómo se sintieron al crear y qué materiales les gustó más usar.",
       "rec": [
         "Equipo de sonido y pistas musicales seleccionadas",
         "Pañuelos de colores, cintas o instrumentos rítmicos",
@@ -733,6 +1092,8 @@ export const COMP_TEMPLATES = {
         "Explica a sus compañeros qué materiales usó y qué representa su obra."
       ],
       "evid": "Creación plástica (pintura, collage o modelado) exhibida en la galería artística de «__TITULO__».",
+      "preg": "¿Cómo expresaremos nuestras ideas y emociones de forma creativa en «__TITULO__»?",
+      "act": "Exploración y experimentación: Prueban texturas, herramientas y combinaciones sensoriales vinculadas a «__TITULO__».\nDesarrollo de la propuesta creativa: Dan forma a su idea artística con autonomía y acompañamiento respetuoso.\nSocialización: Presentan su obra a sus compañeros explicando sus colores o sonidos.\nReflexión: Expresan qué disfrutaron del proceso creativo y aprecian el trabajo de los demás.",
       "rec": [
         "Mandiles infantiles y paleta gigante decorativa",
         "Témperas, esponjas, hisopos, pinceles y rodillos",
@@ -749,6 +1110,8 @@ export const COMP_TEMPLATES = {
         "Disfruta del trabajo colectivo respetando el espacio de sus compañeros."
       ],
       "evid": "Presentación musical/coreográfica grupal y dibujo rítmico de su experiencia en «__TITULO__».",
+      "preg": "¿Qué pasaría si combinamos diferentes colores, texturas o ritmos en «__TITULO__»?",
+      "act": "Exploración y experimentación: Descubren ritmos, trazos o elementos plásticos relacionados con «__TITULO__».\nDesarrollo de la propuesta creativa: Ejecutan su proyecto artístico combinando técnicas de su elección.\nSocialización: Organizan una pequeña galería del aula para compartir sus producciones.\nReflexión: Comentan qué descubrieron al experimentar y qué les gustaría volver a intentar.",
       "rec": [
         "Cajón, maracas, toc-toc, panderetas y cascabeles",
         "Cintas de colores, pañuelos y accesorios festivos",
@@ -765,6 +1128,8 @@ export const COMP_TEMPLATES = {
         "Aplaude y valora con respeto la presentación de sus compañeros."
       ],
       "evid": "Juego dramático/teatral con accesorios elaborados por los niños en «__TITULO__».",
+      "preg": "¿Cómo podemos contar algo especial a través de nuestra creación artística en «__TITULO__»?",
+      "act": "Exploración y experimentación: Manipulan libremente recursos expresivos del arte para inspirarse en «__TITULO__».\nDesarrollo de la propuesta creativa: Construyen su creación personal expresando emociones e imaginación.\nSocialización: Comparten con entusiasmo su obra frente al grupo.\nReflexión: Valoramos juntos la diversidad y belleza de cada creación.",
       "rec": [
         "Baúl de disfraces, telas, sombreros y títeres",
         "Plantillas de máscaras o títeres de bajalenguas",
@@ -783,6 +1148,8 @@ export const COMP_TEMPLATES = {
         "Participa con entusiasmo en los juegos matemáticos respetando el turno de sus compañeros."
       ],
       "evid": "Agrupaciones y seriaciones con material concreto y representación gráfica mediante dibujo sobre «__TITULO__».",
+      "preg": "¿Cómo podemos agrupar, comparar y contar los elementos para resolver el reto de «__TITULO__»?",
+      "act": "Familiarización con el problema: Comprenden mediante juego y material concreto en qué consiste el reto de «__TITULO__».\nBúsqueda y ejecución de estrategias: Exploran, agrupan, comparan o construyen usando material concreto y su cuerpo para resolverlo.\nSocialización de representaciones: Muestran y explican con sus propias palabras cómo resolvieron el reto usando objetos o dibujos.\nReflexión y formalización: Junto con la docente consolidan la noción matemática aprendida de forma sencilla.\nPlanteamiento de otros problemas: Aplican lo descubierto a una nueva situación cotidiana del aula.",
       "rec": [
         "Canasta sorpresa con materiales concretos",
         "Tapitas de colores, bloques lógicos y semillas",
@@ -800,6 +1167,8 @@ export const COMP_TEMPLATES = {
         "Representa mediante el dibujo o modelado la solución del reto matemático."
       ],
       "evid": "Colecciones clasificadas en bandejas, conteo verbal y ficha creativa de registro sobre «__TITULO__».",
+      "preg": "¿Dónde habrá más, menos o la misma cantidad en «__TITULO__»? ¿Cómo lo podemos comprobar?",
+      "act": "Familiarización con el problema: Escuchan y observan la situación problemática lúdica sobre «__TITULO__», identificando qué se busca resolver.\nBúsqueda y ejecución de estrategias: Prueban diversas ideas manipulando bloques, tapitas o figuras en equipo.\nSocialización de representaciones: Comparten sus estrategias y representaciones gráficas frente a sus compañeros.\nReflexión y formalización: Revisan juntos qué funcionó y verbalizan los conceptos matemáticos trabajados.\nPlanteamiento de otros problemas: Resuelven un reto corto adicional con otros objetos del salón.",
       "rec": [
         "Títere 'Numerín' y mochila viajera",
         "Aros de colores y silbato",
@@ -816,6 +1185,8 @@ export const COMP_TEMPLATES = {
         "Comparte los materiales matemáticos de su mesa con alegría y respeto."
       ],
       "evid": "Juego de roles matemático con conteo de elementos reales y cartel gráfico grupal de «__TITULO__».",
+      "preg": "¿De qué maneras diferentes podemos ordenar o repartir los materiales en «__TITULO__»?",
+      "act": "Familiarización con el problema: Dialogan sobre el desafío matemático de «__TITULO__» asegurando que todos comprendan la consigna.\nBúsqueda y ejecución de estrategias: Vivencian el reto con el cuerpo y luego con material concreto estructurado y no estructurado.\nSocialización de representaciones: Explican oralmente sus procedimientos y muestran sus registros en papel.\nReflexión y formalización: Formalizan la idea matemática principal a partir de sus propios hallazgos.\nPlanteamiento de otros problemas: Proponen o resuelven una variante divertida usando lo aprendido.",
       "rec": [
         "Alfombra o camino numérico de piso",
         "Mantel mágico y claves rítmicas",
@@ -832,6 +1203,8 @@ export const COMP_TEMPLATES = {
         "Escucha y valora las estrategias utilizadas por sus compañeros."
       ],
       "evid": "Construcción de series/colecciones con material reciclado y exposición breve de su dibujo sobre «__TITULO__».",
+      "preg": "¿Cómo sabremos cuántos elementos necesitamos en «__TITULO__» sin equivocarnos?",
+      "act": "Familiarización con el problema: Observan los materiales y comentan con la docente el problema planteado en «__TITULO__».\nBúsqueda y ejecución de estrategias: Aplican estrategias propias de conteo, clasificación o ubicación espacial.\nSocialización de representaciones: Exponen sus trabajos concretos y gráficos comparando distintas soluciones.\nReflexión y formalización: Consolidan el aprendizaje nombrando con claridad las relaciones descubiertas.\nPlanteamiento de otros problemas: Llevan la noción aprendida a un juego rápido en los sectores del aula.",
       "rec": [
         "Figuras imantadas y pizarra acrílica",
         "Cubos encajables, chapitas y conos decorados",
@@ -850,6 +1223,8 @@ export const COMP_TEMPLATES = {
         "Colabora con sus compañeros cuidando los materiales del aula."
       ],
       "evid": "Construcciones con figuras/objetos concretos y ficha gráfica sobre «__TITULO__».",
+      "preg": "¿Qué formas, tamaños o recorridos esconden los objetos de «__TITULO__» y cómo podemos descubrirlos?",
+      "act": "Familiarización con el problema: Comprenden mediante juego y material concreto en qué consiste el reto de «__TITULO__».\nBúsqueda y ejecución de estrategias: Exploran, agrupan, comparan o construyen usando material concreto y su cuerpo para resolverlo.\nSocialización de representaciones: Muestran y explican con sus propias palabras cómo resolvieron el reto usando objetos o dibujos.\nReflexión y formalización: Junto con la docente consolidan la noción matemática aprendida de forma sencilla.\nPlanteamiento de otros problemas: Aplican lo descubierto a una nueva situación cotidiana del aula.",
       "rec": [
         "Bolsa mágica con siluetas grandes",
         "Bloques y figuras geométricas de madera o microporoso",
@@ -866,6 +1241,8 @@ export const COMP_TEMPLATES = {
         "Explica el recorrido o construcción que realizó con su equipo."
       ],
       "evid": "Maqueta o recorrido espacial construido en equipo y dibujo del trayecto en «__TITULO__».",
+      "preg": "¿Cómo podemos ubicarnos o construir usando las formas de «__TITULO__»?",
+      "act": "Familiarización con el problema: Escuchan y observan la situación problemática lúdica sobre «__TITULO__», identificando qué se busca resolver.\nBúsqueda y ejecución de estrategias: Prueban diversas ideas manipulando bloques, tapitas o figuras en equipo.\nSocialización de representaciones: Comparten sus estrategias y representaciones gráficas frente a sus compañeros.\nReflexión y formalización: Revisan juntos qué funcionó y verbalizan los conceptos matemáticos trabajados.\nPlanteamiento de otros problemas: Resuelven un reto corto adicional con otros objetos del salón.",
       "rec": [
         "Mapa del tesoro ilustrado y flechas de piso",
         "Túnel psicomotriz, cajas y bloques de construcción",
@@ -882,6 +1259,8 @@ export const COMP_TEMPLATES = {
         "Participa activamente en el orden y cuidado de las piezas geométricas."
       ],
       "evid": "Collage y construcción tridimensional con formas geométricas sobre «__TITULO__».",
+      "preg": "¿En qué se parecen y diferencian las formas que encontraremos hoy en «__TITULO__»?",
+      "act": "Familiarización con el problema: Dialogan sobre el desafío matemático de «__TITULO__» asegurando que todos comprendan la consigna.\nBúsqueda y ejecución de estrategias: Vivencian el reto con el cuerpo y luego con material concreto estructurado y no estructurado.\nSocialización de representaciones: Explican oralmente sus procedimientos y muestran sus registros en papel.\nReflexión y formalización: Formalizan la idea matemática principal a partir de sus propios hallazgos.\nPlanteamiento de otros problemas: Proponen o resuelven una variante divertida usando lo aprendido.",
       "rec": [
         "Caja de siluetas y linterna",
         "Cintas elásticas y tangram infantil gigante",
@@ -898,6 +1277,8 @@ export const COMP_TEMPLATES = {
         "Muestra iniciativa y creatividad al representar gráficamente lo aprendido."
       ],
       "evid": "Juego de encaje/ubicación espacial y lámina decorada por los niños sobre «__TITULO__».",
+      "preg": "¿Cómo resolveremos el reto espacial y de formas en «__TITULO__»?",
+      "act": "Familiarización con el problema: Observan los materiales y comentan con la docente el problema planteado en «__TITULO__».\nBúsqueda y ejecución de estrategias: Aplican estrategias propias de conteo, clasificación o ubicación espacial.\nSocialización de representaciones: Exponen sus trabajos concretos y gráficos comparando distintas soluciones.\nReflexión y formalización: Consolidan el aprendizaje nombrando con claridad las relaciones descubiertas.\nPlanteamiento de otros problemas: Llevan la noción aprendida a un juego rápido en los sectores del aula.",
       "rec": [
         "Dado gigante ilustrado",
         "Aros, telas y claves musicales",
@@ -916,6 +1297,8 @@ export const COMP_TEMPLATES = {
         "Cumple los acuerdos de convivencia establecidos en el aula."
       ],
       "evid": "Participación en dinámicas integradoras, compromisos de buen trato y dibujo alusivo a «__TITULO__».",
+      "preg": "¿Qué problema o situación debemos resolver juntos en «__TITULO__» para convivir en armonía?",
+      "act": "Problematización: Se presenta una situación cotidiana o lámina sobre «__TITULO__» que plantea un reto de convivencia.\nAnálisis de situaciones: Los niños observan y comentan qué está ocurriendo y cómo se sienten los involucrados.\nDiálogo y reflexión: En asamblea escuchan distintas opiniones, reconociendo la importancia del respeto y los acuerdos.\nToma de decisiones: Acuerdan normas o soluciones concretas para convivir mejor en «__TITULO__».\nParticipación: Ponen en práctica los acuerdos en una actividad grupal colaborativa y dibujan su compromiso.",
       "rec": [
         "Títeres, video corto o láminas sobre convivencia e inclusión",
         "Espejo o tarjetas de emociones",
@@ -932,6 +1315,8 @@ export const COMP_TEMPLATES = {
         "Propone o practica acciones sencillas para el bienestar del aula."
       ],
       "evid": "Rueda de cualidades/emociones y creación del 'Árbol o Mural de la Amistad' sobre «__TITULO__».",
+      "preg": "¿Qué acuerdos y decisiones nos ayudarán a compartir con respeto en «__TITULO__»?",
+      "act": "Problematización: Mediante un títere se dramatiza un conflicto sencillo relacionado con «__TITULO__».\nAnálisis de situaciones: Identifican por qué ocurrió el problema y qué acciones ayudan o lastiman.\nDiálogo y reflexión: Conversan en círculo expresando ideas con respeto y esperando su turno.\nToma de decisiones: Eligen democráticamente los acuerdos que pondrán en práctica en el aula.\nParticipación: Ejecutan un juego cooperativo aplicando las decisiones tomadas en «__TITULO__».",
       "rec": [
         "Caja sorpresa con espejo interior",
         "Siluetas de corazones o manos de cartulina",
@@ -948,6 +1333,8 @@ export const COMP_TEMPLATES = {
         "Expresa cómo se siente al trabajar unido con sus compañeros."
       ],
       "evid": "Asamblea democrática infantil y cartel ilustrado de acuerdos sobre «__TITULO__».",
+      "preg": "¿Cómo podemos cuidar a nuestros compañeros y a nuestro entorno durante «__TITULO__»?",
+      "act": "Problematización: Observan un caso ilustrado sobre el cuidado del aula y los amigos vinculado a «__TITULO__».\nAnálisis de situaciones: Comparan conductas positivas y negativas expresando sus razones con sencillez.\nDiálogo y reflexión: Reflexionan sobre cómo sentirse bien todos cuando compartimos y nos cuidamos.\nToma de decisiones: Definen compromisos grupales que la docente registra en un papelote.\nParticipación: Asumen pequeños roles de colaboración y estampan su firma o huella en los acuerdos.",
       "rec": [
         "Láminas grandes de situaciones de convivencia",
         "Medallas o distintivos de 'Brigada del Buen Trato'",
@@ -964,6 +1351,8 @@ export const COMP_TEMPLATES = {
         "Demuestra autonomía y alegría en las actividades colectivas."
       ],
       "evid": "Compartir vivencial en aula y collage grupal conmemorativo de «__TITULO__».",
+      "preg": "¿Qué pasaría si no escuchamos ni respetamos los turnos en «__TITULO__»?",
+      "act": "Problematización: Se plantea un dilema breve con juguetes o materiales del salón relacionado con «__TITULO__».\nAnálisis de situaciones: Analizan juntos las consecuencias de no respetar turnos o normas.\nDiálogo y reflexión: Dialogan proponiendo formas amables de resolver la situación.\nToma de decisiones: Seleccionan la mejor solución acordada por todos.\nParticipación: Comparten materiales en equipo demostrando lo acordado durante «__TITULO__».",
       "rec": [
         "Álbum ilustrado o mural de fotografías",
         "Banderines, cartulinas de colores y papeles decorativos",
@@ -982,6 +1371,8 @@ export const COMP_TEMPLATES = {
         "Cumple los acuerdos de convivencia establecidos en el aula."
       ],
       "evid": "Participación en dinámicas integradoras, compromisos de buen trato y dibujo alusivo a «__TITULO__».",
+      "preg": "¿Cómo nos sentimos frente a lo que vivimos en «__TITULO__» y qué nos hace únicos?",
+      "act": "Vivencia de experiencias: Los niños participan en un juego simbólico o dinámica corporal cercana a «__TITULO__».\nReconocimiento de sí mismos: Identifican sus gustos, características personales y posibilidades al desarrollar «__TITULO__».\nExpresión de emociones: Comparten con palabras, gestos o tarjetas de caritas cómo se sienten durante la experiencia.\nValoración personal: La docente refuerza con afecto sus logros y cualidades únicas, promoviendo la autoconfianza.\nReflexión: En ronda conversan sobre lo vivido en «__TITULO__» y cómo cuidarse y quererse a sí mismos.",
       "rec": [
         "Títeres, video corto o láminas sobre convivencia e inclusión",
         "Espejo o tarjetas de emociones",
@@ -998,6 +1389,8 @@ export const COMP_TEMPLATES = {
         "Propone o practica acciones sencillas para el bienestar del aula."
       ],
       "evid": "Rueda de cualidades/emociones y creación del 'Árbol o Mural de la Amistad' sobre «__TITULO__».",
+      "preg": "¿Qué podemos hacer para cuidarnos y expresar nuestras emociones con respeto en «__TITULO__»?",
+      "act": "Vivencia de experiencias: Exploramos situaciones cotidianas con títeres y espejos vinculadas a «__TITULO__».\nReconocimiento de sí mismos: Se observan y nombran lo que más les gusta de sí mismos y de sus compañeros.\nExpresión de emociones: Representan con gestos y voz distintas emociones que surgen en «{t}».\nValoración personal: Reciben palabras positivas del grupo valorando su esfuerzo y autonomía.\nReflexión: Dialogan sobre qué aprendieron de sí mismos al participar en «__TITULO__».",
       "rec": [
         "Caja sorpresa con espejo interior",
         "Siluetas de corazones o manos de cartulina",
@@ -1014,6 +1407,8 @@ export const COMP_TEMPLATES = {
         "Expresa cómo se siente al trabajar unido con sus compañeros."
       ],
       "evid": "Asamblea democrática infantil y cartel ilustrado de acuerdos sobre «__TITULO__».",
+      "preg": "¿Qué cualidades descubrimos en nosotros mismos al participar en «__TITULO__»?",
+      "act": "Vivencia de experiencias: Vivencian dinámicas sensoriales y de movimiento inspiradas en «__TITULO__».\nReconocimiento de sí mismos: Reconocen lo que pueden hacer por sí solos y aquello en lo que desean mejorar.\nExpresión de emociones: Expresan sus sentimientos mediante el dibujo y el diálogo respetuoso.\nValoración personal: Celebran en grupo la identidad y los talentos de cada niño y niña.\nReflexión: Comentan qué les gustó más de conocerse mejor durante «__TITULO__».",
       "rec": [
         "Láminas grandes de situaciones de convivencia",
         "Medallas o distintivos de 'Brigada del Buen Trato'",
@@ -1030,11 +1425,87 @@ export const COMP_TEMPLATES = {
         "Demuestra autonomía y alegría en las actividades colectivas."
       ],
       "evid": "Compartir vivencial en aula y collage grupal conmemorativo de «__TITULO__».",
+      "preg": "¿Cómo demostramos autonomía y valoración personal durante «__TITULO__»?",
+      "act": "Vivencia de experiencias: Dramatizan escenas breves de la vida diaria relacionadas con «__TITULO__».\nReconocimiento de sí mismos: Mencionan sus preferencias, hábitos y cualidades frente al grupo.\nExpresión de emociones: Señalan con apoyos visuales qué emoción sienten y cómo regularla.\nValoración personal: Arman un mural donde cada niño destaca una cualidad especial suya.\nReflexión: Reflexionan brevemente sobre la importancia de respetarse y valorarse en «__TITULO__».",
       "rec": [
         "Álbum ilustrado o mural de fotografías",
         "Banderines, cartulinas de colores y papeles decorativos",
         "Equipo de sonido con música alegre",
         "Crayolas, plumones y goma"
+      ]
+    }
+  ],
+  "ps_religion": [
+    {
+      "prop": "Que los niños y las niñas reconozcan el amor de Dios, la bondad y el respeto al prójimo a través de la experiencia «__TITULO__» en el marco del proyecto «__PROYECTO__».",
+      "des": "Expresa por propia iniciativa el amor y cuidado que recibe de su entorno (__EDAD__) y participa en gestos de solidaridad y gratitud durante «__TITULO__».",
+      "crit": [
+        "Escucha con atención el relato bíblico y comprende su mensaje principal en «__TITULO__».",
+        "Expresa con dibujos, canto u oración lo que siente y aprendió.",
+        "Propone y practica acciones de amor, ayuda y respeto con sus compañeros."
+      ],
+      "evid": "Dibujo o trabajo manual sobre la enseñanza de «__TITULO__» y compromiso oral de buen trato.",
+      "preg": "¿Qué enseñanza de amor y bondad nos invita a practicar hoy «__TITULO__»?",
+      "act": "Observación de situaciones: Observan láminas o escenas cotidianas relacionadas con «__TITULO__» y comentan lo que ven.\nEscucha y comprensión de relatos bíblicos: Escuchan un relato bíblico adaptado a la edad vinculado a «__TITULO__» y responden preguntas sencillas.\nReflexión: Dialogan sobre el mensaje de amor, respeto y cuidado de la creación que deja el relato.\nExpresión: Expresan lo comprendido mediante un dibujo, canto, oración breve o dramatización.\nVivencia de valores: Asumen un gesto concreto de cariño, ayuda o gratitud para practicarlo en el aula y en casa.",
+      "rec": [
+        "Biblia infantil o láminas ilustradas",
+        "Caja decorada y corazón dorado",
+        "Hojas bond, crayolas y papel de colores",
+        "Cancionero o audio suave"
+      ]
+    },
+    {
+      "prop": "Que los niños y las niñas descubran valores de gratitud, solidaridad y cuidado de la creación participando en «__TITULO__» en el marco del proyecto «__PROYECTO__».",
+      "des": "Demuestra su amor al prójimo acogiendo y compartiendo con todos (__EDAD__) durante la experiencia «__TITULO__».",
+      "crit": [
+        "Participa con respeto en la escucha y diálogo sobre «__TITULO__».",
+        "Reconoce valores como compartir, ayudar y agradecer.",
+        "Representa gráficamente la enseñanza vivida hoy."
+      ],
+      "evid": "Ficha gráfica creativa y expresión oral de gratitud sobre «__TITULO__».",
+      "preg": "¿Cómo podemos cuidar la creación y amar a nuestro prójimo a partir de «__TITULO__»?",
+      "act": "Observación de situaciones: Exploran objetos o imágenes de la vida diaria que nos acercan al tema «__TITULO__».\nEscucha y comprensión de relatos bíblicos: Con apoyo de imágenes grandes escuchan atentamente la narración bíblica de «__TITULO__».\nReflexión: Conversan en asamblea sobre cómo nos enseña a ser buenos amigos y agradecer.\nExpresión: Plasman en una hoja o mural el momento del relato que más les conmovió.\nVivencia de valores: Proponen una acción amable para compartir con su familia o compañeros hoy.",
+      "rec": [
+        "Fotografías o tarjetas de valores",
+        "Láminas del relato bíblico",
+        "Plastilina, crayolas y stickers",
+        "Equipo de sonido"
+      ]
+    },
+    {
+      "prop": "Que los niños y las niñas reflexionen sobre el cariño, el perdón y la convivencia armoniosa a partir del relato de «__TITULO__» en el marco del proyecto «__PROYECTO__».",
+      "des": "Participa en momentos de oración, canto y diálogo sobre valores cristianos (__EDAD__) vinculados a «__TITULO__».",
+      "crit": [
+        "Identifica actitudes positivas en el relato trabajado en «__TITULO__».",
+        "Se expresa con cariño y respeto hacia sus compañeros.",
+        "Asume un compromiso sencillo para practicar en casa."
+      ],
+      "evid": "Tarjeta de compromiso de valores decorada y participación en la oración sobre «__TITULO__».",
+      "preg": "¿Qué nos dice el relato sobre ser buenas personas y compartir con alegría en «__TITULO__»?",
+      "act": "Observación de situaciones: Analizan una breve escena con títeres sobre ayudar y compartir en «__TITULO__».\nEscucha y comprensión de relatos bíblicos: Escuchan y comentan un relato breve sobre el amor de Dios relacionado con «__TITULO__».\nReflexión: Reconocen la importancia de agradecer, perdonar y cuidar a los demás.\nExpresión: Cantan una canción alegre y decoran una tarjeta o dibujo simbólico.\nVivencia de valores: Se comprometen a practicar el valor trabajado durante el juego y las rutinas.",
+      "rec": [
+        "Títere y láminas ilustradas",
+        "Cartulinas pequeñas para tarjetas",
+        "Plumones, colores y goma",
+        "Mural de los valores"
+      ]
+    },
+    {
+      "prop": "Que los niños y las niñas vivencien valores de amor y cuidado hacia las personas y la naturaleza durante «__TITULO__» en el marco del proyecto «__PROYECTO__».",
+      "des": "Reconoce y agradece con espontaneidad lo bueno de su familia, amigos y entorno (__EDAD__) al participar en «__TITULO__».",
+      "crit": [
+        "Escucha con respeto el relato bíblico adaptado sobre «__TITULO__».",
+        "Comunica con sus palabras cómo practicará el valor aprendido.",
+        "Crea una expresión gráfica alusiva al mensaje."
+      ],
+      "evid": "Creación gráfica simbólica y registro grupal de acciones de amor en «__TITULO__».",
+      "preg": "¿De qué manera podemos vivir los valores aprendidos hoy en «__TITULO__» con nuestra familia y amigos?",
+      "act": "Observación de situaciones: Identifican gestos de bondad y cuidado en fotografías presentadas para «__TITULO__».\nEscucha y comprensión de relatos bíblicos: Participan en la lectura ilustrada del relato bíblico asociado a «__TITULO__».\nReflexión: Dialogan con sencillez sobre qué nos invita a mejorar esta enseñanza.\nExpresión: Realizan una oración de agradecimiento y representan el mensaje con plastilina o crayolas.\nVivencia de valores: Llevan un pequeño compromiso de amor y respeto para vivir en casa.",
+      "rec": [
+        "Elementos naturales y láminas a color",
+        "Papelote y plumones gruesos",
+        "Hojas de aplicación y crayolas",
+        "Audio musical instrumental"
       ]
     }
   ],
@@ -1048,6 +1519,8 @@ export const COMP_TEMPLATES = {
         "Representa gráficamente la experiencia corporal vivida."
       ],
       "evid": "Desenvolvimiento corporal en el circuito/juego motriz y dibujo de su experiencia en «__TITULO__».",
+      "preg": "¿De qué maneras seguras y creativas podemos mover nuestro cuerpo en «__TITULO__»?",
+      "act": "Asamblea: En ronda acordamos las normas de cuidado y uso de los materiales para «__TITULO__».\nExpresividad motriz: Los niños exploran libremente el espacio y los materiales con movimientos espontáneos.\nDesarrollo de la actividad motriz: Realizan el circuito o juego motor de «__TITULO__» con desplazamientos, equilibrio, saltos y coordinación.\nRelajación: Vuelven a la calma respirando suave y escuchando música tranquila sobre colchonetas.\nExpresión gráfico-plástica: Representan con dibujo o plastilina lo que más disfrutaron mover y jugar.\nCierre: Comparten brevemente su experiencia y su producción con el grupo.",
       "rec": [
         "Aros, conos, cintas y pelotas suaves",
         "Equipo de sonido con música rítmica y melodía de relajación",
@@ -1064,6 +1537,8 @@ export const COMP_TEMPLATES = {
         "Verbaliza y dibuja las acciones motrices que realizó."
       ],
       "evid": "Participación en el circuito motor y modelado/dibujo de su cuerpo en movimiento durante «__TITULO__».",
+      "preg": "¿Cómo mantendremos el equilibrio, la coordinación y el cuidado de los amigos en «__TITULO__»?",
+      "act": "Asamblea: Dialogamos en el patio sobre el juego de «__TITULO__» y cómo cuidaremos nuestro cuerpo y al compañero.\nExpresividad motriz: Experimentan distintas formas de moverse libremente al ritmo de la pandereta.\nDesarrollo de la actividad motriz: Participan en estaciones motrices de coordinación y equilibrio propias de «__TITULO__».\nRelajación: Realizan estiramientos suaves y ejercicios de respiración profunda.\nExpresión gráfico-plástica: Dibujan en su hoja el recorrido o movimiento corporal que más les gustó.\nCierre: Conversan en círculo sobre cómo se sintió su cuerpo antes y después de jugar.",
       "rec": [
         "Colchonetas, vigas o cintas de equilibrio y aros",
         "Pelotas de trapo y cestas de colores",
@@ -1080,6 +1555,8 @@ export const COMP_TEMPLATES = {
         "Plasma mediante el dibujo la vivencia corporal realizada."
       ],
       "evid": "Juegos cooperativos con paracaídas/telas y representación gráfica de «__TITULO__».",
+      "preg": "¿Qué partes de nuestro cuerpo usaremos para superar los retos motrices de «__TITULO__»?",
+      "act": "Asamblea: Recordamos acuerdos de seguridad y exploramos visualmente los recursos para «__TITULO__».\nExpresividad motriz: Se desplazan libremente con aros, cintas o telas según su iniciativa.\nDesarrollo de la actividad motriz: Superan retos corporales de saltos, giros y lanzamientos en «__TITULO__».\nRelajación: Descansan con los ojos cerrados escuchando sonidos suaves de la naturaleza.\nExpresión gráfico-plástica: Modelan o pintan su momento favorito de la sesión motriz.\nCierre: Exponen sus dibujos y verbalizan sus logros motores.",
       "rec": [
         "Tela grande multicolor o paracaídas lúdico",
         "Pelotas plásticas livianas y globos",
@@ -1096,6 +1573,8 @@ export const COMP_TEMPLATES = {
         "Comenta qué parte de su cuerpo utilizó más durante la actividad."
       ],
       "evid": "Participación en estación de puntería/equilibrio y dibujo libre sobre «__TITULO__».",
+      "preg": "¿Cómo nos sentiremos al movernos libremente y luego volver a la calma en «__TITULO__»?",
+      "act": "Asamblea: Nos reunimos para presentar los materiales y reglas de cuidado en «__TITULO__».\nExpresividad motriz: Juegan corporalmente de manera libre expresando energía y creatividad.\nDesarrollo de la actividad motriz: Ejecutan dinámicas motrices cooperativas enfocadas en «__TITULO__».\nRelajación: Regulan su respiración imaginando inflar y desinflar un globo.\nExpresión gráfico-plástica: Plasman gráficamente lo vivido durante el circuito en el aula.\nCierre: Valoran su participación y la de sus compañeros con un aplauso.",
       "rec": [
         "Túnel de gateo, conos, sogas y bolos infantiles",
         "Bolsitas de semillas o pelotas pequeñas",
@@ -1114,6 +1593,8 @@ export const COMP_TEMPLATES = {
         "Comunica de forma oral y gráfica los resultados de su indagación."
       ],
       "evid": "Experimento/exploración vivencial y ficha de registro científico infantil sobre «__TITULO__».",
+      "preg": "¿Qué creen que ocurrirá en «__TITULO__» y cómo podemos comprobarlo como pequeños investigadores?",
+      "act": "Problematización: Plantean una pregunta curiosa e investigable a partir de la observación de «__TITULO__».\nPlanteamiento de hipótesis: Expresan sus predicciones e ideas iniciales sobre qué ocurrirá y la docente las anota.\nElaboración del plan de acción: Acuerdan qué materiales e instrumentos sencillos usarán para investigar.\nRecojo y registro de datos: Exploran, experimentan con lupas o recipientes y registran con dibujos lo observado.\nAnálisis de resultados: Comparan lo que descubrieron con sus hipótesis iniciales.\nEstructuración del saber construido: Construyen juntos una conclusión sencilla sobre lo indagado.\nEvaluación y comunicación: Comparten sus hallazgos y dibujos de «__TITULO__» explicando qué aprendieron.",
       "rec": [
         "Lupas infantiles, bandejas y envases transparentes",
         "Elementos naturales o materiales de experimentación seguros",
@@ -1130,6 +1611,8 @@ export const COMP_TEMPLATES = {
         "Dibuja y explica con sus propias palabras el proceso de su descubrimiento."
       ],
       "evid": "Mesa de exploración sensorial/científica y cuaderno de campo ilustrado sobre «__TITULO__».",
+      "preg": "¿Por qué sucede lo que observamos en «__TITULO__» y qué necesitaremos para averiguarlo?",
+      "act": "Problematización: Observan muestras reales relacionadas con «__TITULO__» y formulan una pregunta problema.\nPlanteamiento de hipótesis: Proponen posibles respuestas basadas en sus saberes previos.\nElaboración del plan de acción: Organizan los pasos y materiales seguros para realizar la exploración.\nRecojo y registro de datos: Realizan la experiencia guiada anotando o dibujando sus observaciones.\nAnálisis de resultados: Revisan juntos los resultados para comprobar si coinciden con sus ideas previas.\nEstructuración del saber construido: Verbalizan con apoyo docente la explicación del fenómeno observado.\nEvaluación y comunicación: Exponen sus fichas de investigación a sus compañeros.",
       "rec": [
         "Maletín de explorador, binoculares y lupas",
         "Muestras reales para observación sensorial",
@@ -1146,6 +1629,8 @@ export const COMP_TEMPLATES = {
         "Explica qué descubrió al finalizar la experiencia."
       ],
       "evid": "Demostración práctica en equipo y mural de conclusiones gráficas sobre «__TITULO__».",
+      "preg": "¿Cómo podemos registrar los cambios que descubramos durante «__TITULO__»?",
+      "act": "Problematización: Descubren una situación intrigante en «__TITULO__» que despierta su curiosidad científica.\nPlanteamiento de hipótesis: Dictan sus predicciones en un papelote de hipótesis.\nElaboración del plan de acción: Seleccionan instrumentos de observación y normas de cuidado.\nRecojo y registro de datos: Manipulan y observan atentamente, plasmando cambios mediante dibujos.\nAnálisis de resultados: Contrastan sus registros gráficos con lo que pensaban al inicio.\nEstructuración del saber construido: Elaboran una idea final clara acorde a su edad.\nEvaluación y comunicación: Presentan sus conclusiones en una breve rueda científica.",
       "rec": [
         "Caja sensorial decorada",
         "Recipientes, goteros, cucharas medidoras e insumos del experimento",
@@ -1162,6 +1647,8 @@ export const COMP_TEMPLATES = {
         "Muestra respeto y cuidado por la naturaleza y los materiales del aula."
       ],
       "evid": "Registro gráfico de observación paso a paso y exposición oral sobre «__TITULO__».",
+      "preg": "¿Qué pregunta curiosa nos gustaría responder hoy experimentando en «__TITULO__»?",
+      "act": "Problematización: Surgen preguntas a partir de un elemento natural o fenómeno de «__TITULO__».\nPlanteamiento de hipótesis: Comparten lo que creen que sucederá antes de experimentar.\nElaboración del plan de acción: Planifican cómo comprobar sus ideas paso a paso en equipo.\nRecojo y registro de datos: Ejecutan la indagación y registran lo que ven con marcas o dibujos.\nAnálisis de resultados: Conversan sobre los datos obtenidos y resuelven dudas.\nEstructuración del saber construido: Sintetizan el nuevo conocimiento en el mural del aula.\nEvaluación y comunicación: Comunican lo que descubrieron y cómo cuidaron los materiales.",
       "rec": [
         "Títere científico y sellos motivadores",
         "Materiales concretos de indagación por mesa",
@@ -1679,9 +2166,12 @@ export function generateSessionEdge({
   const des = repl(tpl.des);
   const critList = (tpl.crit || []).map(repl);
   const evid = repl(tpl.evid);
+  const preg = repl(tpl.preg || `¿Qué queremos descubrir y compartir hoy en «${tClean}»?`);
+  const strictAct = repl(tpl.act || "");
   const recList = (tpl.rec || []).map(repl);
 
   const ctxMoments = contextualMomentsForTitle(tClean, tProy, compId, v);
+  const cieEnriquecido = `Socialización y metacognición: ${ctxMoments.cie} Valoramos las evidencias de los niños y brindamos retroalimentación positiva.`;
 
   const partesSecuencia = [
     "NOS SALUDAMOS CON ALEGRÍA",
@@ -1701,15 +2191,16 @@ export function generateSessionEdge({
     "INICIO:",
     `Motivación:\n${ctxMoments.mot}`,
     `Saberes previos:\n${ctxMoments.sab}`,
+    `Pregunta retadora:\n${preg}`,
     `Propósito de la sesión:\nLa docente comunica con entusiasmo: «Hoy trabajaremos '${tClean}'. ${prop}»`,
     "DUA: Se emplean apoyos visuales, material concreto y lenguaje gestual para favorecer múltiples formas de comprensión.",
     "",
     "DESARROLLO:",
-    ctxMoments.act,
+    strictAct || ctxMoments.act,
     "DUA: Se respetan los ritmos y estilos de aprendizaje permitiendo expresarse de forma oral, gestual, manipulativa o gráfica.",
     "",
     "CIERRE:",
-    ctxMoments.cie,
+    cieEnriquecido,
     "",
     "COMAMOS ALIMENTOS NUTRITIVOS PARA CRECER SANOS Y FUERTES",
     "JUGAMOS EN EL PATIO RESPETÁNDONOS Y CUIDÁNDONOS",
@@ -1735,6 +2226,7 @@ export function generateSessionEdge({
     competencia: String(chosenComp.competencia),
     estandar: String(chosenComp.estandar),
     capacidades: (chosenComp.capacidades || []).map((c) => `• ${c}`).join("\n"),
+    procesos_didacticos: (chosenComp.procesos_didacticos || []).map((p) => p.paso).filter(Boolean),
     proposito: prop,
     desempeno: des,
     criterio_evaluacion: critList.map((c) => `• ${c}`).join("\n"),

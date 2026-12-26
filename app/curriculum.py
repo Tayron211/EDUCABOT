@@ -30,6 +30,21 @@ COMPETENCIAS_INICIAL: List[Dict[str, object]] = [
             "Interactúa estratégicamente con distintos interlocutores.",
             "Reflexiona y evalúa la forma, el contenido y contexto del texto oral.",
         ],
+        "procesos_didacticos": [
+            {
+                "paso": "Antes del discurso",
+                "descripcion": "Se define para qué y con quién se comunicará; organiza lo que desea expresar.",
+            },
+            {
+                "paso": "Durante el discurso",
+                "descripcion": "Expresa ideas, narra, describe, pregunta, responde e interactúa; escucha a los demás.",
+            },
+            {
+                "paso": "Después del discurso",
+                "descripcion": "Comenta lo comunicado, recupera información y reflexiona sobre lo expresado.",
+            },
+        ],
+        "consideracion_didactica": "Esta secuencia es una adaptación orientadora para situaciones de comunicación oral en Inicial.",
         "keywords": [
             "proyecto", "conversamos", "dialogamos", "cuento", "narrar", "palabras", "palmadas",
             "sílabas", "retahíla", "rima", "adivinanza", "presentamos", "compartimos", "comunicamos",
@@ -53,6 +68,20 @@ COMPETENCIAS_INICIAL: List[Dict[str, object]] = [
             "Infiere e interpreta información del texto escrito.",
             "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito.",
         ],
+        "procesos_didacticos": [
+            {
+                "paso": "Antes de la lectura",
+                "descripcion": "Observa la portada, imágenes y título; activa saberes previos y formula predicciones.",
+            },
+            {
+                "paso": "Durante la lectura",
+                "descripcion": "Escucha o explora el texto, construye significados, anticipa acontecimientos y responde preguntas.",
+            },
+            {
+                "paso": "Después de la lectura",
+                "descripcion": "Comenta, interpreta, relaciona información y expresa opiniones sobre el texto.",
+            },
+        ],
         "keywords": [
             "lee", "leemos", "afiche", "imágenes", "observamos imágenes", "comprendemos un cuento",
             "historia", "reconstruir", "texto", "cartel", "receta", "etiqueta",
@@ -74,6 +103,21 @@ COMPETENCIAS_INICIAL: List[Dict[str, object]] = [
             "Utiliza convenciones del lenguaje escrito de forma pertinente.",
             "Reflexiona y evalúa la forma, el contenido y contexto del texto escrito.",
         ],
+        "procesos_didacticos": [
+            {
+                "paso": "Planificación",
+                "descripcion": "Conversa sobre qué escribirá, para quién y con qué propósito.",
+            },
+            {
+                "paso": "Textualización",
+                "descripcion": "Produce sus ideas mediante dibujos, grafismos, letras y escrituras de acuerdo con sus hipótesis.",
+            },
+            {
+                "paso": "Revisión",
+                "descripcion": "Observa lo producido, comenta si comunica lo que quería y realiza ajustes con acompañamiento docente.",
+            },
+        ],
+        "consideracion_didactica": "Se valoran las aproximaciones a la escritura; no se exige que todos escriban convencionalmente.",
         "keywords": [
             "escribe", "escribimos", "creamos un cuento", "carta", "invitación", "tarjeta",
             "vocal", "nombre", "producimos",
@@ -95,6 +139,24 @@ COMPETENCIAS_INICIAL: List[Dict[str, object]] = [
             "Explora y experimenta los lenguajes del arte.",
             "Aplica procesos creativos.",
             "Socializa sus procesos y proyectos.",
+        ],
+        "procesos_didacticos": [
+            {
+                "paso": "Exploración y experimentación",
+                "descripcion": "Prueba materiales, sonidos, movimientos, gestos y recursos artísticos.",
+            },
+            {
+                "paso": "Desarrollo de la propuesta creativa",
+                "descripcion": "Combina recursos y desarrolla ideas propias mediante uno o más lenguajes artísticos.",
+            },
+            {
+                "paso": "Socialización",
+                "descripcion": "Comparte sus procesos y producciones con otros.",
+            },
+            {
+                "paso": "Reflexión",
+                "descripcion": "Comenta qué hizo, cómo lo hizo y qué descubrió.",
+            },
         ],
         "keywords": [
             "canciones", "criollas", "música", "danzamos", "carnaval", "baile", "pintamos",
@@ -120,6 +182,28 @@ COMPETENCIAS_INICIAL: List[Dict[str, object]] = [
             "Comunica su comprensión sobre los números y las operaciones.",
             "Usa estrategias y procedimientos de estimación y cálculo.",
         ],
+        "procesos_didacticos": [
+            {
+                "paso": "Familiarización con el problema",
+                "descripcion": "Comprende la situación y reconoce qué necesita averiguar o resolver.",
+            },
+            {
+                "paso": "Búsqueda y ejecución de estrategias",
+                "descripcion": "Propone y prueba formas de resolver utilizando objetos, materiales y acciones.",
+            },
+            {
+                "paso": "Socialización de representaciones",
+                "descripcion": "Muestra y explica sus procedimientos mediante material concreto, gestos, dibujos o expresiones verbales.",
+            },
+            {
+                "paso": "Reflexión y formalización",
+                "descripcion": "Revisa lo realizado y reconoce las relaciones matemáticas involucradas, con mediación docente.",
+            },
+            {
+                "paso": "Planteamiento de otros problemas",
+                "descripcion": "Enfrenta nuevas situaciones vinculadas con lo aprendido.",
+            },
+        ],
         "keywords": [
             "contando", "colecciones", "cantidades", "menor a mayor", "mayor a menor", "número",
             "cantidad", "secuencias", "seriamos", "agrupamos", "clasificamos", "muchos", "pocos",
@@ -143,6 +227,28 @@ COMPETENCIAS_INICIAL: List[Dict[str, object]] = [
             "Comunica su comprensión sobre las formas y relaciones geométricas.",
             "Usa estrategias y procedimientos para orientarse en el espacio.",
         ],
+        "procesos_didacticos": [
+            {
+                "paso": "Familiarización con el problema",
+                "descripcion": "Comprende la situación espacial o geométrica planteada.",
+            },
+            {
+                "paso": "Búsqueda y ejecución de estrategias",
+                "descripcion": "Explora, manipula, construye, se desplaza y prueba soluciones.",
+            },
+            {
+                "paso": "Socialización de representaciones",
+                "descripcion": "Comunica sus procedimientos mediante movimientos, objetos, construcciones, dibujos y explicaciones.",
+            },
+            {
+                "paso": "Reflexión y formalización",
+                "descripcion": "Reconoce relaciones de forma, ubicación, desplazamiento y orientación.",
+            },
+            {
+                "paso": "Planteamiento de otros problemas",
+                "descripcion": "Aplica lo aprendido en nuevas situaciones espaciales.",
+            },
+        ],
         "keywords": [
             "figuras geométricas", "círculo", "cuadrado", "triángulo", "ubicación", "espacio",
             "cerca", "lejos", "arriba", "abajo", "longitud", "tamaño", "desplazamiento", "laberinto",
@@ -163,6 +269,28 @@ COMPETENCIAS_INICIAL: List[Dict[str, object]] = [
             "Interactúa con todas las personas.",
             "Construye normas, y asume acuerdos y leyes.",
             "Participa en acciones que promueven el bienestar común.",
+        ],
+        "procesos_didacticos": [
+            {
+                "paso": "Problematización",
+                "descripcion": "Se presenta una situación cotidiana relacionada con la convivencia.",
+            },
+            {
+                "paso": "Análisis de situaciones",
+                "descripcion": "Observan lo ocurrido, identifican a los involucrados y comentan posibles consecuencias.",
+            },
+            {
+                "paso": "Diálogo y reflexión",
+                "descripcion": "Expresan sus ideas y escuchan las opiniones de sus compañeros.",
+            },
+            {
+                "paso": "Toma de decisiones",
+                "descripcion": "Proponen soluciones y acuerdos para atender la situación.",
+            },
+            {
+                "paso": "Participación",
+                "descripcion": "Ponen en práctica acciones que favorecen el bienestar común.",
+            },
         ],
         "keywords": [
             "inclusión", "importantes", "valiosos", "respeto", "normas", "acuerdos", "familia",
@@ -188,9 +316,74 @@ COMPETENCIAS_INICIAL: List[Dict[str, object]] = [
             "Se valora a sí mismo.",
             "Autorregula sus emociones.",
         ],
+        "procesos_didacticos": [
+            {
+                "paso": "Vivencia de experiencias",
+                "descripcion": "Participan en situaciones que les permiten conocerse y reconocerse.",
+            },
+            {
+                "paso": "Reconocimiento de sí mismos",
+                "descripcion": "Identifican características, cualidades, gustos, preferencias y posibilidades.",
+            },
+            {
+                "paso": "Expresión de emociones",
+                "descripcion": "Comunican lo que sienten y reconocen progresivamente las emociones de los demás.",
+            },
+            {
+                "paso": "Valoración personal",
+                "descripcion": "Reconocen sus fortalezas y aquello que pueden seguir desarrollando.",
+            },
+            {
+                "paso": "Reflexión",
+                "descripcion": "Comentan cómo se sienten y cómo sus acciones influyen en sí mismos y en los demás.",
+            },
+        ],
         "keywords": [
             "emociones", "identidad", "soy único", "autoestima", "hábitos", "higiene", "alimentos",
             "lonchera", "cuerpo", "cuidamos", "gustos", "preferencias", "mini chef",
+        ],
+    },
+    {
+        "id": "ps_religion",
+        "area": "PERSONAL SOCIAL",
+        "competencia": (
+            "Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente, "
+            "comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas."
+        ),
+        "estandar": (
+            "Realiza acciones por propia iniciativa para agradecer el amor que recibe de su familia y de su "
+            "entorno. Participa de acciones que muestren su solidaridad y generosidad hacia su prójimo como "
+            "muestra del amor que recibe de Dios."
+        ),
+        "capacidades": [
+            "Conoce a Dios y asume su identidad religiosa y espiritual como persona digna, libre y trascendente.",
+            "Cultiva y valora las manifestaciones religiosas de su entorno argumentando su fe de manera comprensible y respetuosa.",
+        ],
+        "procesos_didacticos": [
+            {
+                "paso": "Observación de situaciones",
+                "descripcion": "De la vida cotidiana relacionadas con el amor, el cuidado y la solidaridad.",
+            },
+            {
+                "paso": "Escucha y comprensión de relatos bíblicos",
+                "descripcion": "Y otras narraciones propias de la experiencia religiosa.",
+            },
+            {
+                "paso": "Reflexión",
+                "descripcion": "Sobre el amor de Dios y su relación con la vida cotidiana.",
+            },
+            {
+                "paso": "Expresión",
+                "descripcion": "De experiencias, sentimientos y preguntas vinculadas con su vivencia espiritual.",
+            },
+            {
+                "paso": "Vivencia de valores",
+                "descripcion": "Mediante acciones de amor, respeto, ayuda y solidaridad.",
+            },
+        ],
+        "keywords": [
+            "dios", "jesus", "jesús", "navidad", "oración", "oracion", "relato bíblico", "biblia",
+            "solidaridad", "amor", "bendición", "gracias", "fe", "religión", "religion",
         ],
     },
     {
@@ -209,6 +402,32 @@ COMPETENCIAS_INICIAL: List[Dict[str, object]] = [
         "capacidades": [
             "Comprende su cuerpo.",
             "Se expresa corporalmente.",
+        ],
+        "procesos_didacticos": [
+            {
+                "paso": "Asamblea",
+                "descripcion": "Diálogo inicial, presentación de materiales y construcción de acuerdos de cuidado.",
+            },
+            {
+                "paso": "Expresividad motriz",
+                "descripcion": "Movimiento libre y exploración de las posibilidades del cuerpo.",
+            },
+            {
+                "paso": "Desarrollo de la actividad motriz",
+                "descripcion": "Experiencias de desplazamiento, equilibrio, coordinación, saltos, giros y manipulación.",
+            },
+            {
+                "paso": "Relajación",
+                "descripcion": "Respiración, descanso y recuperación progresiva de la calma.",
+            },
+            {
+                "paso": "Expresión gráfico-plástica",
+                "descripcion": "Representación de lo vivido mediante dibujos, modelado u otras formas expresivas, cuando corresponda.",
+            },
+            {
+                "paso": "Cierre",
+                "descripcion": "Verbalización de la experiencia y reflexión sobre los movimientos, retos y descubrimientos.",
+            },
         ],
         "keywords": [
             "motricidad", "psicomotriz", "movimiento", "cuerpo", "correr", "saltar", "equilibrio",
@@ -231,6 +450,36 @@ COMPETENCIAS_INICIAL: List[Dict[str, object]] = [
             "Genera y registra datos o información.",
             "Analiza datos e información.",
             "Evalúa y comunica el proceso y resultado de su indagación.",
+        ],
+        "procesos_didacticos": [
+            {
+                "paso": "Problematización",
+                "descripcion": "Observa un hecho o fenómeno y plantea preguntas que pueden investigarse.",
+            },
+            {
+                "paso": "Planteamiento de hipótesis",
+                "descripcion": "Expresa posibles respuestas o explicaciones a sus preguntas.",
+            },
+            {
+                "paso": "Elaboración del plan de acción",
+                "descripcion": "Propone qué hará, qué materiales utilizará y cómo recogerá información.",
+            },
+            {
+                "paso": "Recojo y registro de datos",
+                "descripcion": "Observa, explora, manipula, experimenta y registra sus hallazgos mediante dibujos, marcas, fotografías u otros recursos.",
+            },
+            {
+                "paso": "Análisis de resultados",
+                "descripcion": "Compara la información obtenida y revisa sus ideas iniciales.",
+            },
+            {
+                "paso": "Estructuración del saber construido",
+                "descripcion": "Construye explicaciones sencillas basadas en lo observado y registrado.",
+            },
+            {
+                "paso": "Evaluación y comunicación",
+                "descripcion": "Comunica sus descubrimientos y comenta qué hizo y qué aprendió.",
+            },
         ],
         "keywords": [
             "experimento", "planta", "animales", "naturaleza", "agua", "mezcla", "indaga",
@@ -281,12 +530,13 @@ def infer_competencia(titulo: str, taller: str = "", hint_id: Optional[str] = No
     return best
 
 
-def list_competencias_summary() -> List[Dict[str, str]]:
+def list_competencias_summary() -> List[Dict[str, object]]:
     return [
         {
             "id": str(c["id"]),
             "area": str(c["area"]),
             "competencia": str(c["competencia"]),
+            "procesos_didacticos": [p["paso"] for p in c.get("procesos_didacticos", [])],
         }
         for c in COMPETENCIAS_INICIAL
     ]

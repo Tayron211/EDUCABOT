@@ -282,11 +282,58 @@ function setSecuenciaDidacticaCellJs(xmlDoc, tcEl, text) {
     "SABERES PREVIOS",
     "RESCATE DE SABERES",
     "DIÁLOGO DE SABERES",
+    "PREGUNTA RETADORA",
     "PROPÓSITO DE LA SESIÓN",
     "COMAMOS ALIMENTOS",
     "JUGAMOS EN EL PATIO",
     "TALLER:",
     "ACTIVIDADES DE SALIDA",
+  ];
+  const boldDidacticPrefixes = [
+    "Socialización y metacognición:",
+    "Vivencia de experiencias:",
+    "Reconocimiento de sí mismos:",
+    "Expresión de emociones:",
+    "Valoración personal:",
+    "Reflexión:",
+    "Problematización:",
+    "Análisis de situaciones:",
+    "Diálogo y reflexión:",
+    "Toma de decisiones:",
+    "Participación:",
+    "Observación de situaciones:",
+    "Escucha y comprensión de relatos bíblicos:",
+    "Expresión:",
+    "Vivencia de valores:",
+    "Asamblea:",
+    "Expresividad motriz:",
+    "Desarrollo de la actividad motriz:",
+    "Relajación:",
+    "Expresión gráfico-plástica:",
+    "Cierre:",
+    "Antes del discurso:",
+    "Durante el discurso:",
+    "Después del discurso:",
+    "Antes de la lectura:",
+    "Durante la lectura:",
+    "Después de la lectura:",
+    "Planificación:",
+    "Textualización:",
+    "Revisión:",
+    "Exploración y experimentación:",
+    "Desarrollo de la propuesta creativa:",
+    "Socialización:",
+    "Familiarización con el problema:",
+    "Búsqueda y ejecución de estrategias:",
+    "Socialización de representaciones:",
+    "Reflexión y formalización:",
+    "Planteamiento de otros problemas:",
+    "Planteamiento de hipótesis:",
+    "Elaboración del plan de acción:",
+    "Recojo y registro de datos:",
+    "Análisis de resultados:",
+    "Estructuración del saber construido:",
+    "Evaluación y comunicación:",
   ];
 
   let inTaller = false;
@@ -364,6 +411,15 @@ function setSecuenciaDidacticaCellJs(xmlDoc, tcEl, text) {
     if (mSub) {
       p.appendChild(makeRunJs(xmlDoc, mSub[1], baseRPr, { bold: true }));
       if (mSub[2]) p.appendChild(makeRunJs(xmlDoc, mSub[2], baseRPr, { bold: false }));
+      tcEl.appendChild(p);
+      continue;
+    }
+
+    const matchedDp = boldDidacticPrefixes.find((dp) => stripped.startsWith(dp));
+    if (matchedDp) {
+      const restPart = stripped.slice(matchedDp.length);
+      p.appendChild(makeRunJs(xmlDoc, matchedDp, baseRPr, { bold: true }));
+      if (restPart) p.appendChild(makeRunJs(xmlDoc, restPart, baseRPr, { bold: false }));
       tcEl.appendChild(p);
       continue;
     }
