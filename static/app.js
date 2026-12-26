@@ -643,7 +643,7 @@ function buildDayCard(item, idxInWeek = 0) {
     btnRegenCard.dataset.tooltip = "Cambiar por una nueva propuesta pedagógica";
     btnRegenCard.disabled = st === "loading" || state.isBatchRunning;
     btnRegenCard.addEventListener("click", () => {
-      generateSingleItem(item, null, true);
+      regenerateWithPreview(item);
     });
 
     const btnExportDayCard = document.createElement("button");
@@ -783,7 +783,7 @@ function renderSessionsTable() {
         : `${iconSvg("refresh", "svg-xs")}<span>Regenerar</span>`;
     btnRegen.dataset.tooltip = "Generar una nueva propuesta didáctica para este día";
     btnRegen.disabled = st === "loading" || state.isBatchRunning;
-    btnRegen.addEventListener("click", () => generateSingleItem(item, null, true));
+    btnRegen.addEventListener("click", () => regenerateWithPreview(item));
 
     const btnExportDay = document.createElement("button");
     btnExportDay.type = "button";
@@ -1779,5 +1779,197 @@ els.modalEditForm.addEventListener("submit", (e) => {
   els.modal.close("save");
   showBanner("Cambios de la sesión guardados.");
 });
+
+const regenPreviewState = {
+  item: null,
+  prevSesion: null,
+  prevVariant: 0,
+  newSesion: null,
+  newVariant: 0,
+};
+
+function extractSectionFromSecuencia(secText, startLabels, stopLabels) {
+  const lines = String(secText || "").split(/\r?\n/);
+  const norm = (s) => s.trim().toUpperCase();
+  const sIdx = lines.findIndex((l) => startLabels.some((lbl) => norm(l).startsWith(lbl)));
+  if (sIdx === -1) return "";
+  const firstLine = lines[sIdx].trim();
+  const colonPos = firstLine.indexOf(":");
+  const inlineAfter = colonPos !== -1 ? firstLine.slice(colonPos + 1).trim() : "";
+  const body = [];
+  if (inlineAfter) body.push(inlineAfter);
+  for (let i = sIdx + 1; i < lines.length; i++) {
+    const u = norm(lines[i]);
+    if (stopLabels.some((lbl) => u.startsWith(lbl))) break;
+    body.push(lines[i]);
+  }
+  return body.join("\n").trim();
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function renderRegenPreviewModal() {
+  const modal = document.getElementById("modal-regen-preview");
+  const body = document.getElementById("regen-preview-body");
+  const titleEl = document.getElementById("regen-preview-title");
+  const kickerEl = document.getElementById("regen-preview-kicker");
+  if (!modal || !body || !regenPreviewState.newSesion) return;
+
+  const { item, prevSesion, prevVariant, newSesion, newVariant } = regenPreviewState;
+  const oldNum = (prevVariant % 4) + 1;
+  const newNum = (newVariant % 4) + 1;
+
+  if (kickerEl) kickerEl.textContent = `${newSesion.fecha || item.fecha || "SESIÓN"} · Propuesta #${oldNum} → Propuesta #${newNum}`;
+  if (titleEl) titleEl.textContent = `Vista previa: «${newSesion.titulo || item.titulo}»`;
+
+  const oldSeq = prevSesion?.secuencia_didactica || "";
+  const newSeq = newSesion.secuencia_didactica || "";
+
+  const fields = [
+    {
+      label: "Propósito de la sesión",
+      oldVal: prevSesion?.proposito || "",
+      newVal: newSesion.proposito || "",
+    },
+    {
+      label: "Inicio · Motivación",
+      oldVal: extractSectionFromSecuencia(oldSeq, ["MOTIVACIÓN:", "MOTIVACION:"], ["SABERES PREVIOS:", "PREGUNTA RETADORA:", "PROPÓSITO", "PROPOSITO", "DUA:", "DESARROLLO:"]),
+      newVal: extractSectionFromSecuencia(newSeq, ["MOTIVACIÓN:", "MOTIVACION:"], ["SABERES PREVIOS:", "PREGUNTA RETADORA:", "PROPÓSITO", "PROPOSITO", "DUA:", "DESARROLLO:"]),
+    },
+    {
+      label: "Inicio · Pregunta retadora",
+      oldVal: extractSectionFromSecuencia(oldSeq, ["PREGUNTA RETADORA:"], ["PROPÓSITO", "PROPOSITO", "DUA:", "DESARROLLO:"]),
+      newVal: extractSectionFromSecuencia(newSeq, ["PREGUNTA RETADORA:"], ["PROPÓSITO", "PROPOSITO", "DUA:", "DESARROLLO:"]),
+    },
+    {
+      label: "Desarrollo · Procesos didácticos",
+      oldVal: extractSectionFromSecuencia(oldSeq, ["DESARROLLO:"], ["DUA:", "CIERRE:"]),
+      newVal: extractSectionFromSecuencia(newSeq, ["DESARROLLO:"], ["DUA:", "CIERRE:"]),
+    },
+    {
+      label: "Cierre · Socialización y metacognición",
+      oldVal: extractSectionFromSecuencia(oldSeq, ["CIERRE:"], ["COMAMOS ALIMENTOS", "TALLER:", "ACTIVIDADES DE SALIDA"]),
+      newVal: extractSectionFromSecuencia(newSeq, ["CIERRE:"], ["COMAMOS ALIMENTOS", "TALLER:", "ACTIVIDADES DE SALIDA"]),
+    },
+    {
+      label: "Recursos y Materiales",
+      oldVal: prevSesion?.recursos || "",
+      newVal: newSesion.recursos || "",
+    },
+  ];
+
+  if (prevSesion?.taller_detalle || newSesion.taller_detalle) {
+    fields.push({
+      label: "Taller",
+      oldVal: prevSesion?.taller_detalle || "",
+      newVal: newSesion.taller_detalle || "",
+    });
+  }
+
+  const changedCount = fields.filter((f) => f.oldVal.trim() !== f.newVal.trim()).length;
+
+  body.innerHTML = `
+    <div class="regen-preview-summary">
+      <span>Se actualizaron <strong>${changedCount} de ${fields.length}</strong> secciones con la Propuesta #${newNum}.</span>
+      <span>Área: ${escapeHtml(newSesion.area || "")}</span>
+    </div>
+    ${fields
+      .map((f) => {
+        const changed = f.oldVal.trim() !== f.newVal.trim();
+        return `
+          <div class="regen-diff-card">
+            <div class="regen-diff-card-head">
+              <span>${escapeHtml(f.label)}</span>
+              <span class="regen-change-badge ${changed ? "" : "is-same"}">${changed ? "Actualizado" : "Sin cambios"}</span>
+            </div>
+            <div class="regen-diff-grid">
+              <div class="regen-col regen-col-old">
+                <span class="regen-col-label">Antes (Propuesta #${oldNum})</span>
+                ${escapeHtml(f.oldVal || "—")}
+              </div>
+              <div class="regen-col regen-col-new">
+                <span class="regen-col-label">Ahora (Propuesta #${newNum})</span>
+                ${escapeHtml(f.newVal || "—")}
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("")}
+  `;
+
+  if (!modal.open) modal.showModal();
+}
+
+async function regenerateWithPreview(item) {
+  const prevSesion = state.sesionesById.get(item.id)
+    ? JSON.parse(JSON.stringify(state.sesionesById.get(item.id)))
+    : null;
+  const prevVariant = state.variantById.get(item.id) ?? 0;
+
+  const ok = await generateSingleItem(item, null, true, false);
+  if (!ok) return;
+
+  const newSesion = state.sesionesById.get(item.id);
+  const newVariant = state.variantById.get(item.id) ?? 0;
+  if (!newSesion) return;
+
+  regenPreviewState.item = item;
+  regenPreviewState.prevSesion = prevSesion;
+  regenPreviewState.prevVariant = prevVariant;
+  regenPreviewState.newSesion = newSesion;
+  regenPreviewState.newVariant = newVariant;
+  renderRegenPreviewModal();
+}
+
+(function bindRegenPreviewEvents() {
+  const modal = document.getElementById("modal-regen-preview");
+  const btnClose = document.getElementById("btn-regen-preview-close");
+  const btnAccept = document.getElementById("btn-regen-preview-accept");
+  const btnRevert = document.getElementById("btn-regen-preview-revert");
+  const btnAgain = document.getElementById("btn-regen-preview-again");
+  if (!modal) return;
+
+  modal.addEventListener("cancel", (e) => e.preventDefault());
+
+  const closeKeepNew = () => {
+    if (modal.open) modal.close("accept");
+  };
+  if (btnClose) btnClose.addEventListener("click", closeKeepNew);
+  if (btnAccept) btnAccept.addEventListener("click", closeKeepNew);
+
+  if (btnRevert) {
+    btnRevert.addEventListener("click", () => {
+      const { item, prevSesion, prevVariant } = regenPreviewState;
+      if (item && prevSesion) {
+        state.sesionesById.set(item.id, prevSesion);
+        state.variantById.set(item.id, prevVariant);
+        state.lastUpdatedId = item.id;
+        renderWeeks();
+        renderSessionsTable();
+        showBanner(`Se mantuvo la Propuesta #${(prevVariant % 4) + 1} de "${item.titulo}".`);
+      }
+      if (modal.open) modal.close("revert");
+    });
+  }
+
+  if (btnAgain) {
+    btnAgain.addEventListener("click", async () => {
+      const { item } = regenPreviewState;
+      if (!item) return;
+      btnAgain.disabled = true;
+      try {
+        await regenerateWithPreview(item);
+      } finally {
+        btnAgain.disabled = false;
+      }
+    });
+  }
+})();
 
 init();
